@@ -953,16 +953,20 @@ def multiply_contact_tangents(
     product: wp.array[wp.vec3],
     stride: int,
 ):
-    """Grid-stride over the recorded contacts with at most 256 x 256 threads, as natively; one thread per capacity
-    slot (pairs x 31) would launch millions of idle threads every CG iteration."""
+    """Grid-stride over recorded contacts using a bounded launch.
+
+    One thread per candidate capacity slot (pairs x 31) would launch millions of idle threads every CG iteration.
+    """
     for i in range(wp.tid(), counter[0], stride):
         c = contacts[i]
         total = wp.vec3(0.0)
-        for point in range(c.count):
-            total = c.weights[point] * direction[c.ids[point]] + total
+        for point in range(5):
+            if point < c.count:
+                total = c.weights[point] * direction[c.ids[point]] + total
         tangent = (c.stiffness * wp.dot(total, c.normal)) * c.normal
-        for point in range(c.count):
-            wp.atomic_add(product, c.ids[point], tangent * c.weights[point])
+        for point in range(5):
+            if point < c.count:
+                wp.atomic_add(product, c.ids[point], tangent * c.weights[point])
 
 
 @wp.func

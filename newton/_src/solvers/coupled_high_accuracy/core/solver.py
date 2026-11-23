@@ -384,6 +384,7 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
         self.count = count
         self.per_world = model.particle_count
         self.surface_tangent_cache = wp.zeros(0, dtype=surface_contact_kernels.CachedSurfaceTangent, device=self.device)
+        self.surface_tangent_count = self._zeros(1, wp.int32)
         self.rigid_tangent_capacity = 0
         self.rolling_tangent_capacity = 0
         self.soft_tangent_capacity = 0
@@ -1031,7 +1032,7 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
             self.rolling_tangent_gradient = self._zeros(18 * n, wp.vec3)
             self.rolling_tangent_scale = self._zeros(n, wp.vec3)
         if self._cached_surface and self.surface_tangent_cache.shape[0] < contact.soft_max_count:
-            self.surface_tangent_cache = wp.zeros(
+            self.surface_tangent_cache = wp.empty(
                 contact.soft_max_count, dtype=surface_contact_kernels.CachedSurfaceTangent, device=self.device
             )
         # The fused kernels apply the same block preconditioner, whichever matrix (block or PD scalar) multiplies.
@@ -1771,13 +1772,14 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
                     [self._rigid_view(contact, q_in, self._empty(wp.vec3), inverse_dt), self._rigid_tangent_cache()],
                 )
             if self._cached_surface:
+                self.surface_tangent_count.zero_()
                 self._surface_launch(
                     "surface_tangent_cache",
                     surface_contact_kernels.cache_surface_contact_tangent,
                     contact,
                     q_in,
                     inverse_dt,
-                    [self.surface_tangent_cache],
+                    [self.surface_tangent_cache, self.surface_tangent_count],
                 )
             replicas, proxy_slot = self._replicas, self._proxy_slot
             wp.copy(self.residual, self.rhs, count=count)
@@ -2242,7 +2244,7 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
         precond=None,
         contact_force=None,
     ) -> None:
-        threads = self._surface_threads(contact.soft_max_count)
+        threads = self._contact_threads(contact.soft_max_count)
         self._launch(
             "soft_contact",
             soft_contact_kernels.evaluate_soft_contact_force,
@@ -2337,11 +2339,11 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
         view.kind = soft.particle_kind
         view.transform = soft.shape_transform
         view.ke, view.kd, view.kf, view.mu = soft.global_ke, soft.global_kd, soft.global_kf, soft.global_mu
-        view.stride = self._surface_threads(contact.soft_max_count)
+        view.stride = self._contact_threads(contact.soft_max_count)
         self._launch(key, kernel, view.stride, [view, *outputs])
 
-    def _surface_threads(self, capacity: int) -> int:
-        """Grid cap shared by every surface kernel: max(1, SM count) x 256 threads."""
+    def _contact_threads(self, capacity: int) -> int:
+        """Grid cap shared by contact kernels: max(1, SM count) x 256 threads."""
         return min(capacity, max(1, self.device.sm_count) * 256)
 
     def _launch_rolling(
@@ -2539,7 +2541,7 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
 
     def _cache_soft_contact_product(self, contact, x, velocity, inverse_dt, filtered) -> None:
         """Evaluate the soft-contact product data once per Newton iteration, before the linear solve."""
-        threads = self._surface_threads(contact.soft_max_count)
+        threads = self._contact_threads(contact.soft_max_count)
         self._launch(
             "soft_contact_product_cache",
             soft_contact_kernels.cache_soft_contact_tangent,
@@ -2552,7 +2554,7 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
         )
 
     def _soft_contact_product(self, contact) -> None:
-        threads = self._surface_threads(contact.soft_max_count)
+        threads = self._contact_threads(contact.soft_max_count)
         self._launch(
             "soft_contact_product",
             soft_contact_kernels.multiply_cached_soft_contact_tangent,
@@ -3301,11 +3303,11 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
             launch(
                 "surface_tangent_cached",
                 surface_contact_kernels.multiply_cached_surface_contact_tangent,
-                self._surface_threads(self._contact.soft_max_count),
+                self._contact_threads(self._contact.soft_max_count),
                 [
-                    self._view(self._contact.soft_count, wp.int32, 1),
+                    self.surface_tangent_count,
                     self._contact.soft_max_count,
-                    self._surface_threads(self._contact.soft_max_count),
+                    self._contact_threads(self._contact.soft_max_count),
                     self.surface_tangent_cache,
                     self.direction,
                     product,

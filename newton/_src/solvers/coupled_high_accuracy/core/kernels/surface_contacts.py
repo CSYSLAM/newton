@@ -403,10 +403,14 @@ def multiply_surface_contact_tangent(
 
 
 @wp.kernel
-def cache_surface_contact_tangent(v: SurfaceContactView, cache: wp.array[CachedSurfaceTangent]):
-    """Evaluate each contact's Jacobians and matrices once per Newton iteration (not in the reference SDK)."""
+def cache_surface_contact_tangent(
+    v: SurfaceContactView, cache: wp.array[CachedSurfaceTangent], active_count: wp.array[wp.int32]
+):
+    """Cache only nonzero contact tangents once per Newton iteration; detection records stay intact."""
     for i in range(wp.tid(), contact_count(v), v.stride):
         t = surface_contact(v, i).tangent
+        if t.normal_entries == 0 or (t.normal_scale == 0.0 and t.friction_scale == 0.0):
+            continue
         cached = CachedSurfaceTangent()
         cached.targets = t.normal_targets
         cached.normal_weights = t.normal_weights
@@ -415,7 +419,8 @@ def cache_surface_contact_tangent(v: SurfaceContactView, cache: wp.array[CachedS
         cached.normal = t.normal
         cached.normal_scale = t.normal_scale
         cached.friction_scale = t.friction_scale
-        cache[i] = cached
+        slot = wp.atomic_add(active_count, 0, 1)
+        cache[slot] = cached
 
 
 @wp.kernel
@@ -440,4 +445,5 @@ def multiply_cached_surface_contact_tangent(
         t.friction_entries = c.entries
         t.normal_matrix = surface_matrix(c.normal, c.normal_scale, 0)
         t.friction_matrix = surface_matrix(c.normal, c.friction_scale, 1)
+        # This index only shards atomic additions, not contact identity. Dense indices spread a warp over replicas.
         surface_tangent_product(t, direction, product, proxy_slot, replicas, i)

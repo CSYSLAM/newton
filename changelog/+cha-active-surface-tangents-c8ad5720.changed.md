@@ -1,0 +1,1 @@
+Reduce CHA linear-solve overhead by caching only nonzero surface-contact tangents and bounding self-contact product launches by GPU size. No configuration changes are required; contact terms and iteration counts are unchanged, while floating-point accumulation order may change.
