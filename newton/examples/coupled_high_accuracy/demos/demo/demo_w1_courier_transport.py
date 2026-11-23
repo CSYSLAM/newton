@@ -203,7 +203,14 @@ class Simulation:
         self.target_indices = wp.array(self.model.joint_target_q_start.numpy()[joints], dtype=int)
         self.target_dof_indices = wp.array(self.model.joint_qd_start.numpy()[joints], dtype=int)
         self.pipeline = newton.CollisionPipeline(
-            self.model, rigid_contact_max=8192, soft_contact_gap=0.006, enable_rigid_soft_full_surface_contact=True
+            self.model,
+            rigid_contact_max=8192,
+            soft_contact_gap=0.006,
+            enable_rigid_soft_full_surface_contact=True,
+            # CHA applies forces only to the records its filter selects, and those stay identical; skipping the
+            # rejected records before the inside/outside query makes collision several times faster. Not valid
+            # with SolverVBD, whose step truncation reads every record.
+            full_surface_force_contacts_only=True,
         )
         self.contacts = self.pipeline.contacts()
         with wp.ScopedCapture() as capture:

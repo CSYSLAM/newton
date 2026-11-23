@@ -39,6 +39,21 @@ if TYPE_CHECKING:
 # One CUDA warp cooperates on each particle query. CPU uses depth zero.
 _MESH_QUERY_PARTITION_DEPTH = wp.constant(5)
 _MESH_QUERY_PARTITIONS = wp.constant(1 << _MESH_QUERY_PARTITION_DEPTH)
+# The rigid-vertex face query and the rigid-edge sweep run one thread per rigid feature, which leaves the GPU mostly
+# idle in scenes with few rigid features (e.g. two grippers) pressed into fine cloth: each thread then walks many
+# candidates in turn. Such scenes split each feature's candidates over several threads, up to these limits, until
+# about _SPLIT_THREADS_PER_SM threads per SM are launched; see _detect_mesh_face_contacts and
+# _detect_mesh_edge_contacts.
+_FACE_QUERY_LANES_MAX = 8
+_EDGE_SWEEP_SEGMENTS_MAX = 16
+_SPLIT_THREADS_PER_SM = 1024
+
+
+def _split_factor(features: int, device, limit: int) -> int:
+    """Threads per rigid feature for a launch over ``features`` features."""
+    if features <= 0 or not device.is_cuda:
+        return 1
+    return max(1, min(limit, (_SPLIT_THREADS_PER_SM * device.sm_count) // features))
 
 
 @wp.func_native("""
@@ -875,12 +890,17 @@ def _detect_mesh_face_contacts(
     soft_adjacency: MeshAdjacencyData,
     pseudonormals: wp.array[wp.vec3],
     pseudonormal_offsets: wp.array[wp.int32],
+    lanes: int,
     contact_count: wp.array[wp.int64],
     features: wp.array[wp.vec3i],
     contact_shapes: wp.array[int],
 ):
-
-    tid = wp.tid()
+    # ``lanes`` threads share each rigid vertex: all walk the same query and each tests every lanes-th candidate,
+    # so the records are those of one thread while the per-candidate tests run in parallel.
+    thread = wp.tid()
+    tid = thread // lanes
+    lane = thread % lanes
+    candidate = int(0)
     entry = rigid_vertex_table[tid]
     shape_index = entry[0]
     index = entry[1]
@@ -923,6 +943,9 @@ def _detect_mesh_face_contacts(
 
             tri_index = wp.int32(0)
             while wp.bvh_query_next(query, tri_index):
+                candidate += 1
+                if candidate % lanes != lane:
+                    continue
                 t0 = tri_indices[tri_index, 0]
                 t1 = tri_indices[tri_index, 1]
                 t2 = tri_indices[tri_index, 2]
@@ -1018,12 +1041,17 @@ def _detect_mesh_edge_contacts(
     particle_flags: wp.array[wp.int32],
     pseudonormals: wp.array[wp.vec3],
     pseudonormal_offsets: wp.array[wp.int32],
+    segments: int,
     contact_count: wp.array[wp.int64],
     features: wp.array[wp.vec3i],
     contact_shapes: wp.array[int],
 ):
-
-    tid = wp.tid()
+    # Each rigid edge is swept by ``segments`` threads, one per equal piece. A pair is reported only by the piece
+    # holding its closest rigid point, which lies within the contact bound of that piece, so the records are those of
+    # one sweep over the whole edge; long edges pressed into fine cloth no longer serialize on one thread.
+    thread = wp.tid()
+    tid = thread // segments
+    segment = thread % segments
     entry = rigid_edge_table[tid]
     shape_index = entry[0]
     index0 = entry[1]
@@ -1045,6 +1073,13 @@ def _detect_mesh_edge_contacts(
         axis = (r1_w - r0_w) / edge_length
 
     rigid_world = shape_world[shape_index]
+    # The piece is padded by a relative 1e-4 of the edge and the bound by 1e-4 so that rounding of the piece ends and
+    # of the closest-point parameter cannot drop a pair; the extra candidates fail the unchanged tests below.
+    pad = 1.0e-4 * edge_length
+    piece_start = edge_length * float(segment) / float(segments) - pad
+    piece_length = edge_length / float(segments) + 2.0 * pad
+    piece_origin = r0_w + piece_start * axis
+    piece_bound = bound * (1.0 + 1.0e-4) + 1.0e-7
 
     for query_pass in range(2):
         run_query = bool(False)
@@ -1065,14 +1100,16 @@ def _detect_mesh_edge_contacts(
         if run_query:
             if query_all:
                 group_root = -1
-            query = wp.bvh_query_capsule(bvh_edges_id, r0_w, axis, bound, group_root)
+            query = wp.bvh_query_capsule(bvh_edges_id, piece_origin, axis, piece_bound, group_root)
 
             edge_index = wp.int32(0)
-            while wp.bvh_query_next(query, edge_index, edge_length):
+            while wp.bvh_query_next(query, edge_index, piece_length):
                 sv0 = edge_indices[edge_index, 2]
                 sv1 = edge_indices[edge_index, 3]
                 # Preserve short nonzero edges: Warp compares epsilon with squared lengths.
                 std = wp.closest_point_edge_edge(r0_w, r1_w, particle_q[sv0], particle_q[sv1], 0.0)
+                if wp.min(wp.int32(std[0] * float(segments)), segments - 1) != segment:
+                    continue
                 r_soft = wp.max(particle_radius[sv0], particle_radius[sv1])
                 if std[2] < gap + s_margin + r_soft:
                     if force_records_only != 0:
@@ -1499,10 +1536,12 @@ def launch_soft_mesh_contacts(*, model: Model, state: State, contacts: Contacts,
             block_dim=64,
         )
 
+    face_lanes = _split_factor(n_tv, device, _FACE_QUERY_LANES_MAX)
+    edge_segments = _split_factor(n_ee, device, _EDGE_SWEEP_SEGMENTS_MAX)
     if detector is not None and n_tv > 0:
         wp.launch(
             _detect_mesh_face_contacts,
-            dim=n_tv,
+            dim=n_tv * face_lanes,
             inputs=[
                 rigid_vertex_table,
                 state.particle_q,
@@ -1523,6 +1562,7 @@ def launch_soft_mesh_contacts(*, model: Model, state: State, contacts: Contacts,
                 soft_adjacency,
                 data.face_pseudonormals,
                 data.face_pseudonormal_offsets,
+                face_lanes,
             ],
             outputs=[contact_count, features, contact_shapes],
             device=device,
@@ -1533,7 +1573,7 @@ def launch_soft_mesh_contacts(*, model: Model, state: State, contacts: Contacts,
     if detector is not None and n_ee > 0:
         wp.launch(
             _detect_mesh_edge_contacts,
-            dim=n_ee,
+            dim=n_ee * edge_segments,
             inputs=[
                 rigid_edge_table,
                 state.particle_q,
@@ -1553,6 +1593,7 @@ def launch_soft_mesh_contacts(*, model: Model, state: State, contacts: Contacts,
                 model.particle_flags,
                 data.face_pseudonormals,
                 data.face_pseudonormal_offsets,
+                edge_segments,
             ],
             outputs=[contact_count, features, contact_shapes],
             device=device,

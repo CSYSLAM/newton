@@ -1172,8 +1172,12 @@ def test_mixed_mesh_edge_dispatch(test, device):
         indices = contacts.soft_contact_indices.numpy()[:count]
         shapes = contacts.soft_contact_shape.numpy()[:count]
         rows = np.flatnonzero((shapes == mesh_shape) & (indices[:, 1] >= 0) & (indices[:, 2] < 0))
-        order = rows[np.lexsort((indices[rows, 1], indices[rows, 0]))]
-        records.append((indices[order], contacts.soft_contact_body_pos.numpy()[order]))
+        body_pos = contacts.soft_contact_body_pos.numpy()
+        # One soft edge can touch several rigid edges, and append order is unspecified, so break ties by
+        # the rounded rigid-side point.
+        key = np.round(body_pos[rows], 4)
+        order = rows[np.lexsort((key[:, 2], key[:, 1], key[:, 0], indices[rows, 1], indices[rows, 0]))]
+        records.append((indices[order], body_pos[order]))
     test.assertGreater(len(records[0][0]), 0)
     np.testing.assert_array_equal(records[1][0], records[0][0])
     np.testing.assert_allclose(records[1][1], records[0][1], atol=1.0e-6)

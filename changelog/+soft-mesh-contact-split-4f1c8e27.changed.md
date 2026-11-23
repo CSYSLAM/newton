@@ -1,0 +1,1 @@
+Speed up full-surface rigid-mesh soft contact detection when the rigid mesh has few edges or vertices by splitting each rigid edge sweep and vertex face query over several threads; the generated contacts are unchanged.
