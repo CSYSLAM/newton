@@ -215,14 +215,34 @@ def evaluate_soft_contact(v: SoftContactView, i: int, bodies_only: int):
 @wp.kernel
 def evaluate_soft_contact_force(
     v: SoftContactView,
+    stride: int,
     force: wp.array[wp.vec3],
     scalar: wp.array[float],
     system: wp.array[wp.mat33],
     precond: wp.array[wp.mat33],
     contact_force: wp.array[wp.spatial_vector],
 ):
-    """Contact force, its scalar diagonal stiffness, the anisotropic block corrections and the reported wrench."""
-    i = wp.tid()
+    """Contact force, its scalar diagonal stiffness, the anisotropic block corrections and the reported wrench.
+
+    Grid-strides over the active contacts: the capacity can be millions while few records are active.
+    """
+    active = int(0)
+    if v.count.shape[0] > 0:
+        active = wp.min(v.capacity, wp.max(v.count[0], 0))
+    for i in range(wp.tid(), active, stride):
+        accumulate_soft_contact_force(v, i, force, scalar, system, precond, contact_force)
+
+
+@wp.func
+def accumulate_soft_contact_force(
+    v: SoftContactView,
+    i: int,
+    force: wp.array[wp.vec3],
+    scalar: wp.array[float],
+    system: wp.array[wp.mat33],
+    precond: wp.array[wp.mat33],
+    contact_force: wp.array[wp.spatial_vector],
+):
     c = evaluate_soft_contact(v, i, 0)
     if c.valid == 0:
         return

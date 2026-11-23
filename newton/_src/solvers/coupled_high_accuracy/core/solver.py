@@ -2242,12 +2242,14 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
         precond=None,
         contact_force=None,
     ) -> None:
+        threads = self._surface_threads(contact.soft_max_count)
         self._launch(
             "soft_contact",
             soft_contact_kernels.evaluate_soft_contact_force,
-            contact.soft_max_count,
+            threads,
             [
                 self._soft_view(contact, x, velocity, inverse_dt, filtered),
+                threads,
                 force if force is not None else self._empty(wp.vec3),
                 scalar if scalar is not None else self._empty(wp.float32),
                 system if system is not None else self._empty(wp.mat33),
