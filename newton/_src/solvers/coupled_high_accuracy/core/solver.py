@@ -1411,13 +1411,19 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
                 )
             # Rigid and rolling forces precede surface contacts, as in the native bag/balls schedules.
             if surface:
+                surface_kernel = surface_contact_kernels.evaluate_surface_contact_force
+                surface_outputs = [self.rhs, self._empty(wp.spatial_vector)]
+                if self._cached_surface:
+                    self.surface_tangent_count.zero_()
+                    surface_kernel = surface_contact_kernels.evaluate_and_cache_surface_contact_force
+                    surface_outputs.extend([self.surface_tangent_cache, self.surface_tangent_count])
                 self._surface_launch(
                     "surface_force",
-                    surface_contact_kernels.evaluate_surface_contact_force,
+                    surface_kernel,
                     contact,
                     q_in,
                     inverse_dt,
-                    [self.rhs, self._empty(wp.spatial_vector)],
+                    surface_outputs,
                 )
             if particle_contact:
                 self._soft_contact(contact, q_in, qd_in, inverse_dt, surface, force=self.rhs, scalar=self.diagonal)
@@ -1425,14 +1431,21 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
                 # Self penalties scale with this iteration's diagonal including the contact increments.
                 wp.copy(self.collision_stiffness, self.diagonal, count=count)
                 if surface:
-                    self._surface_launch(
-                        "surface_stiffness",
-                        surface_contact_kernels.add_surface_contact_stiffness_scale,
-                        contact,
-                        q_in,
-                        inverse_dt,
-                        [self.collision_stiffness],
-                    )
+                    if self._cached_surface:
+                        self._cached_surface_launch(
+                            "surface_stiffness",
+                            surface_contact_kernels.add_cached_surface_stiffness,
+                            [self.collision_stiffness],
+                        )
+                    else:
+                        self._surface_launch(
+                            "surface_stiffness",
+                            surface_contact_kernels.add_surface_contact_stiffness_scale,
+                            contact,
+                            q_in,
+                            inverse_dt,
+                            [self.collision_stiffness],
+                        )
             # Force order: plain body springs (the kernel skips joint springs), distance constraints, AL joint
             # springs, point-lines, joint drive load, angular limits; finally SO(3).
             if self.body_spring_total:
@@ -1770,16 +1783,6 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
                     rigid_contact_kernels.cache_contact_tangent,
                     contact.max_count,
                     [self._rigid_view(contact, q_in, self._empty(wp.vec3), inverse_dt), self._rigid_tangent_cache()],
-                )
-            if self._cached_surface:
-                self.surface_tangent_count.zero_()
-                self._surface_launch(
-                    "surface_tangent_cache",
-                    surface_contact_kernels.cache_surface_contact_tangent,
-                    contact,
-                    q_in,
-                    inverse_dt,
-                    [self.surface_tangent_cache, self.surface_tangent_count],
                 )
             replicas, proxy_slot = self._replicas, self._proxy_slot
             wp.copy(self.residual, self.rhs, count=count)
@@ -2345,6 +2348,13 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
     def _contact_threads(self, capacity: int) -> int:
         """Grid cap shared by contact kernels: max(1, SM count) x 256 threads."""
         return min(capacity, max(1, self.device.sm_count) * 256)
+
+    def _cached_surface_launch(self, key: str, kernel: Any, outputs: list):
+        capacity = self._contact.soft_max_count
+        stride = self._contact_threads(capacity)
+        self._launch(
+            key, kernel, stride, [self.surface_tangent_count, capacity, stride, self.surface_tangent_cache, *outputs]
+        )
 
     def _launch_rolling(
         self, key: str, kernel: Any, contact: Contact, x: wp.array, inverse_dt: float, outputs: list
@@ -2985,14 +2995,21 @@ class Solver(BodyPrecompute, SelfCollisionHost, CableHost, FluidHost, GranularHo
                 [self.granular_diagonal, self.preconditioner_blocks],
             )
         if self._surface:
-            self._surface_launch(
-                "surface_preconditioner",
-                surface_contact_kernels.add_surface_contact_preconditioner,
-                self._contact,
-                q_in,
-                inverse_dt,
-                [self.preconditioner_blocks],
-            )
+            if self._cached_surface:
+                self._cached_surface_launch(
+                    "surface_preconditioner",
+                    surface_contact_kernels.add_cached_surface_preconditioner,
+                    [self.preconditioner_blocks],
+                )
+            else:
+                self._surface_launch(
+                    "surface_preconditioner",
+                    surface_contact_kernels.add_surface_contact_preconditioner,
+                    self._contact,
+                    q_in,
+                    inverse_dt,
+                    [self.preconditioner_blocks],
+                )
         # Joint-line PD and drive terms precede the body-block assembly.
         if pd and joint_al_active and self.joint_line_total and so3_alpha > 0.0:
             launch(

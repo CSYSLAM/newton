@@ -215,6 +215,27 @@ def test_degenerate_parity_contact_points_outward(test, device):
     test.assertGreater(float(normal @ axis), 0.99)
 
 
+def test_convex_sign_preserves_surface_band_at_edges(test, device):
+    """A plane-distance shortcut must retain the Euclidean edge/corner surface test."""
+    points = np.array(
+        (
+            (0.2, 0.2, 0.2),
+            (0.2, 0.2, -0.001),
+            (0.2, 0.2, -0.00005),
+            (0.2, 0.2, 0.00005),
+            (-0.00008, -0.00008, 0.25),
+            (0.0, 0.0, 0.25),
+            (0.0, 0.0, 0.0),
+        )
+    )
+    # At the fifth point each face-plane separation is below the surface band,
+    # but distance to the actual edge exceeds it. It is outside, not on-surface.
+    expected = (-1, 1, 2, 2, 1, 2, 2)
+    for scale in ((1.0, 1.0, 1.0), (2.0, 1.0, 0.5), (-2.0, 1.0, 0.5)):
+        signs = _signs(device, _TET_VERTICES, _TET_FACES, points, scale)
+        np.testing.assert_array_equal(signs, expected)
+
+
 class TestSoftContactsMeshSign(NewtonTestCase):
     def setUp(self):
         self.allowOutputRegex(r"^Module .* load on device .*\n?", stream="stdout")
@@ -222,7 +243,11 @@ class TestSoftContactsMeshSign(NewtonTestCase):
 
 for fn in (test_pseudonormals_accept_convex_shells, test_pseudonormals_reject_unsafe_shells):
     add_function_test(TestSoftContactsMeshSign, fn.__name__, fn, devices=None)
-for fn in (test_pseudonormal_sign_is_exact_on_convex_shells, test_degenerate_parity_contact_points_outward):
+for fn in (
+    test_pseudonormal_sign_is_exact_on_convex_shells,
+    test_degenerate_parity_contact_points_outward,
+    test_convex_sign_preserves_surface_band_at_edges,
+):
     add_function_test(TestSoftContactsMeshSign, fn.__name__, fn, devices=get_test_devices())
 
 

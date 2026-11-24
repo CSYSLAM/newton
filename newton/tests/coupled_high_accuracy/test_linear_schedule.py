@@ -193,6 +193,14 @@ class TestContactTangentProducts(unittest.TestCase):
         reference_replicas = wp.zeros(32 * core.count, dtype=wp.vec3, device=core.device)
         replicas = wp.zeros_like(reference_replicas)
         threads = core._contact_threads(contact.soft_max_count)
+        reference_force, cached_force = [wp.zeros_like(reference) for _ in range(2)]
+        reference_wrench, cached_wrench = [
+            wp.zeros(initial, dtype=wp.spatial_vector, device=core.device) for _ in range(2)
+        ]
+        reference_stiffness, cached_stiffness = [
+            wp.zeros(core.count, dtype=float, device=core.device) for _ in range(2)
+        ]
+        reference_blocks, cached_blocks = [wp.zeros(core.count, dtype=wp.mat33, device=core.device) for _ in range(2)]
 
         def run():
             count.zero_()
@@ -200,6 +208,23 @@ class TestContactTangentProducts(unittest.TestCase):
             product.zero_()
             reference_replicas.zero_()
             replicas.zero_()
+            for array in (
+                reference_force,
+                cached_force,
+                reference_wrench,
+                cached_wrench,
+                reference_stiffness,
+                cached_stiffness,
+                reference_blocks,
+                cached_blocks,
+            ):
+                array.zero_()
+            for kernel, outputs in (
+                (surface.evaluate_surface_contact_force, [reference_force, reference_wrench]),
+                (surface.add_surface_contact_stiffness_scale, [reference_stiffness]),
+                (surface.add_surface_contact_preconditioner, [reference_blocks]),
+            ):
+                core._surface_launch("test_reference_linearization", kernel, contact, positions, 240.0, outputs)
             core._surface_launch(
                 "test_direct_surface",
                 surface.multiply_surface_contact_tangent,
@@ -210,11 +235,23 @@ class TestContactTangentProducts(unittest.TestCase):
             )
             core._surface_launch(
                 "test_compact_surface",
-                surface.cache_surface_contact_tangent,
+                surface.evaluate_and_cache_surface_contact_force,
                 contact,
                 positions,
                 240.0,
-                [cache, count],
+                [cached_force, cached_wrench, cache, count],
+            )
+            wp.launch(
+                surface.add_cached_surface_stiffness,
+                threads,
+                [count, contact.soft_max_count, threads, cache, cached_stiffness],
+                device=core.device,
+            )
+            wp.launch(
+                surface.add_cached_surface_preconditioner,
+                threads,
+                [count, contact.soft_max_count, threads, cache, cached_blocks],
+                device=core.device,
             )
             wp.launch(
                 surface.multiply_cached_surface_contact_tangent,
@@ -236,6 +273,15 @@ class TestContactTangentProducts(unittest.TestCase):
                 input_count.assign(np.array([records], dtype=np.int32))
                 wp.capture_launch(captured.graph)
                 self.assertEqual(int(count.numpy()[0]), active if records else 0)
+                for reference_array, cached_array in (
+                    (reference_force, cached_force),
+                    (reference_wrench, cached_wrench),
+                    (reference_stiffness, cached_stiffness),
+                    (reference_blocks, cached_blocks),
+                ):
+                    expected_array = reference_array.numpy()
+                    scale = max(1.0, float(np.max(np.abs(expected_array))))
+                    np.testing.assert_allclose(cached_array.numpy(), expected_array, rtol=2.0e-5, atol=2.0e-6 * scale)
                 expected = reference.numpy()
                 scale = max(1.0, float(np.max(np.abs(expected))))
                 np.testing.assert_allclose(product.numpy(), expected, rtol=2.0e-5, atol=2.0e-6 * scale)

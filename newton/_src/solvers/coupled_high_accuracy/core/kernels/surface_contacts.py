@@ -322,6 +322,78 @@ def evaluate_surface_contact_force(
                 wp.atomic_add(force, t.friction_targets[j], t.friction_weights[j] * c.friction_force)
 
 
+@wp.func
+def store_surface_tangent(t: SurfaceTangent, cache: wp.array[CachedSurfaceTangent], active_count: wp.array[wp.int32]):
+    if t.normal_entries > 0 and (t.normal_scale != 0.0 or t.friction_scale != 0.0):
+        cached = CachedSurfaceTangent()
+        cached.targets = t.normal_targets
+        cached.normal_weights = t.normal_weights
+        cached.friction_weights = t.friction_weights
+        cached.entries = t.normal_entries
+        cached.normal = t.normal
+        cached.normal_scale = t.normal_scale
+        cached.friction_scale = t.friction_scale
+        slot = wp.atomic_add(active_count, 0, 1)
+        cache[slot] = cached
+
+
+@wp.kernel
+def evaluate_and_cache_surface_contact_force(
+    v: SurfaceContactView,
+    force: wp.array[wp.vec3],
+    contact_force: wp.array[wp.spatial_vector],
+    cache: wp.array[CachedSurfaceTangent],
+    active_count: wp.array[wp.int32],
+):
+    """Share the unchanged contact linearization between force and tangent consumers."""
+    for i in range(wp.tid(), contact_count(v), v.stride):
+        c = surface_contact(v, i)
+        if contact_force.shape[0] > 0:
+            contact_force[i] = c.wrench
+        t = c.tangent
+        if force.shape[0] > 0:
+            for j in range(t.normal_entries):
+                wp.atomic_add(force, t.normal_targets[j], t.normal_weights[j] * c.normal_force)
+            for j in range(t.friction_entries):
+                wp.atomic_add(force, t.friction_targets[j], t.friction_weights[j] * c.friction_force)
+        store_surface_tangent(t, cache, active_count)
+
+
+@wp.kernel
+def add_cached_surface_stiffness(
+    count: wp.array[wp.int32],
+    capacity: int,
+    stride: int,
+    cache: wp.array[CachedSurfaceTangent],
+    scale: wp.array[float],
+):
+    for i in range(wp.tid(), wp.min(capacity, wp.max(count[0], 0)), stride):
+        c = cache[i]
+        for j in range(c.entries):
+            w = c.normal_weights[j]
+            wp.atomic_add(scale, c.targets[j], (w * w) * c.normal_scale)
+
+
+@wp.kernel
+def add_cached_surface_preconditioner(
+    count: wp.array[wp.int32],
+    capacity: int,
+    stride: int,
+    cache: wp.array[CachedSurfaceTangent],
+    blocks: wp.array[wp.mat33],
+):
+    for i in range(wp.tid(), wp.min(capacity, wp.max(count[0], 0)), stride):
+        c = cache[i]
+        normal = surface_matrix(c.normal, c.normal_scale, 0)
+        friction = surface_matrix(c.normal, c.friction_scale, 1)
+        for j in range(c.entries):
+            w = c.normal_weights[j]
+            wp.atomic_add(blocks, c.targets[j], normal * (w * w))
+        for j in range(c.entries):
+            w = c.friction_weights[j]
+            wp.atomic_add(blocks, c.targets[j], friction * (w * w))
+
+
 @wp.kernel
 def add_surface_contact_stiffness_scale(v: SurfaceContactView, scale: wp.array[float]):
     for i in range(wp.tid(), contact_count(v), v.stride):
@@ -409,18 +481,7 @@ def cache_surface_contact_tangent(
     """Cache only nonzero contact tangents once per Newton iteration; detection records stay intact."""
     for i in range(wp.tid(), contact_count(v), v.stride):
         t = surface_contact(v, i).tangent
-        if t.normal_entries == 0 or (t.normal_scale == 0.0 and t.friction_scale == 0.0):
-            continue
-        cached = CachedSurfaceTangent()
-        cached.targets = t.normal_targets
-        cached.normal_weights = t.normal_weights
-        cached.friction_weights = t.friction_weights
-        cached.entries = t.normal_entries
-        cached.normal = t.normal
-        cached.normal_scale = t.normal_scale
-        cached.friction_scale = t.friction_scale
-        slot = wp.atomic_add(active_count, 0, 1)
-        cache[slot] = cached
+        store_surface_tangent(t, cache, active_count)
 
 
 @wp.kernel

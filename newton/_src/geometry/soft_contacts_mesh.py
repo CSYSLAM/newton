@@ -699,6 +699,57 @@ def _face_vertex_velocity(mesh: wp.uint64, index: wp.int32):
 
 
 @wp.func
+def _small_convex_mesh_sign(
+    mesh: wp.uint64,
+    query_point: wp.vec3,
+    tolerance: float,
+    pseudonormals: wp.array[wp.vec3],
+    offset: int,
+):
+    """Resolve points well away from the boundary of a validated small convex shell.
+
+    Return zero near its boundary so the nearest-feature query still decides
+    the on-surface tolerance, including points close to an edge or corner.
+    The caller has already gated the outward plane table for convexity.
+    """
+    info = _small_convex_mesh_info(mesh)
+    faces = int(info[0])
+    result = int(0)
+    if faces > 0:
+        maximum = float(-1.0e30)
+        coordinate_scale = wp.max(wp.length(query_point), info[1])
+        # Cover float evaluation and the host convexity gate's 1e-6 relative
+        # tolerance. Ambiguous points retain the original nearest query.
+        padding = tolerance + 1.0e-5 * (coordinate_scale + 1.0)
+        for face in range(faces):
+            a = wp.mesh_get_point(mesh, face * 3)
+            normal = pseudonormals[offset + face * 7 + 6]
+            maximum = wp.max(maximum, wp.dot(query_point - a, normal))
+            if maximum > padding:
+                return int(1)
+        if maximum < -padding:
+            result = -1
+    return result
+
+
+@wp.func_native("""
+const wp::Mesh mesh = wp::mesh_get(mesh_id);
+if (mesh.num_tris <= 0 || mesh.num_tris > 64) return wp::vec2(0.0f);
+const int root = *mesh.bvh.root;
+if (root < 0) return wp::vec2(0.0f);
+const auto lower = wp::bvh_load_node(mesh.bvh.node_lowers, root);
+const auto upper = wp::bvh_load_node(mesh.bvh.node_uppers, root);
+const wp::vec3 bound(wp::max(wp::abs(lower.x), wp::abs(upper.x)),
+                     wp::max(wp::abs(lower.y), wp::abs(upper.y)),
+                     wp::max(wp::abs(lower.z), wp::abs(upper.z)));
+return wp::vec2(static_cast<float>(mesh.num_tris), wp::length(bound));
+""")
+def _small_convex_mesh_info(mesh_id: wp.uint64) -> wp.vec2:
+    """Return a bounded face count and conservative mesh coordinate radius."""
+    ...
+
+
+@wp.func
 def _feature_mesh_sign(
     mesh: wp.uint64,
     X_sw: wp.transform,
@@ -719,6 +770,12 @@ def _feature_mesh_sign(
     """
     query_point = wp.cw_div(wp.transform_point(X_sw, soft), scale)
     if sign_method == MeshSignMethod.PARITY and pseudonormal_offset >= 0:
+        tolerance = 2.0e-6 * (wp.length(soft) + wp.length(X_sw.p)) + 1.0e-4 * feature_distance
+        convex_side = _small_convex_mesh_sign(
+            mesh, query_point, tolerance / wp.min(wp.abs(scale)), pseudonormals, pseudonormal_offset
+        )
+        if convex_side != 0:
+            return convex_side
         # On a gated convex shell the closest feature's pseudonormal gives the exact side without casting a ray; it
         # also avoids the parity ray's miscounts when that ray passes through shared edges or vertices.
         # The rigid feature lies on the surface within feature_distance, which bounds the nearest search; a miss
@@ -967,8 +1024,6 @@ def _detect_mesh_face_contacts(
                     diff = cp_local - x_local
                     # The cones only resolve which side an on-surface point lies on; they do not
                     # reject the pair (see mesh_contact_valid).
-                    outward = _cone_valid(mesh, scale, x_local, diff, vertex_spans[slot], neighbors)
-                    inward = _cone_valid(mesh, scale, x_local, -diff, vertex_spans[slot], neighbors)
                     sign = _feature_mesh_sign(
                         mesh,
                         _X_sw,
@@ -980,6 +1035,8 @@ def _detect_mesh_face_contacts(
                         pseudonormal_offsets[shape_index],
                     )
                     if sign == 2:
+                        outward = _cone_valid(mesh, scale, x_local, diff, vertex_spans[slot], neighbors)
+                        inward = _cone_valid(mesh, scale, x_local, -diff, vertex_spans[slot], neighbors)
                         reference = transform_normal_with_scale(X_ws, scale, vertex_outward[tid])
                         sign = _local_side(outward, inward, cp - x_w, reference)
                     if force_records_only != 0:
@@ -1122,8 +1179,6 @@ def _detect_mesh_edge_contacts(
                     rigid_local = wp.transform_point(_X_sw, rigid_point)
                     diff_local = wp.transform_vector(_X_sw, soft_point - rigid_point)
                     # As for face contacts, the cones only resolve on-surface sides.
-                    outward = _cone_valid(mesh, scale, rigid_local, diff_local, edge_spans[slot], neighbors)
-                    inward = _cone_valid(mesh, scale, rigid_local, -diff_local, edge_spans[slot], neighbors)
                     sign = _feature_mesh_sign(
                         mesh,
                         _X_sw,
@@ -1135,6 +1190,8 @@ def _detect_mesh_edge_contacts(
                         pseudonormal_offsets[shape_index],
                     )
                     if sign == 2:
+                        outward = _cone_valid(mesh, scale, rigid_local, diff_local, edge_spans[slot], neighbors)
+                        inward = _cone_valid(mesh, scale, rigid_local, -diff_local, edge_spans[slot], neighbors)
                         reference = transform_normal_with_scale(X_ws, scale, edge_outward[tid])
                         sign = _local_side(outward, inward, soft_point - rigid_point, reference)
                     if force_records_only != 0 and sign == 0:
