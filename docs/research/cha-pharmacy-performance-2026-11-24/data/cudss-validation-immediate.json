@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "checks": {
+    "full_sequence": true,
+    "finite": true,
+    "carton_0_picked": true,
+    "carton_0_initially_undeformed": true,
+    "carton_1_picked": true,
+    "carton_1_initially_undeformed": true,
+    "gentle_carton_recovers": true,
+    "gentle_carton_remains_elastic": true,
+    "crushed_carton_retains_crease": true,
+    "different_loaded_deformation": true,
+    "sampled_no_inversion": true,
+    "jaw_center_stable": true
+  },
+  "cartons": [
+    {
+      "lift_m": 0.21987152099609375,
+      "before": {
+        "rms_mm": 0.005603922600163391,
+        "normalized_rms": 0.00013342672857531883,
+        "grip_width_mm": 42.00299721622619,
+        "compression_fraction": -7.136229109971914e-05
+      },
+      "loaded": {
+        "rms_mm": 0.3258651896085282,
+        "normalized_rms": 0.0077586949906792435,
+        "grip_width_mm": 40.86683722053753,
+        "compression_fraction": 0.026980066177677786
+      },
+      "released": {
+        "rms_mm": 0.005757882540007354,
+        "normalized_rms": 0.0001370924414287465,
+        "grip_width_mm": 42.00409701860927,
+        "compression_fraction": -9.754806212547429e-05
+      },
+      "plastic_increment_max": 0.0
+    },
+    {
+      "lift_m": 0.2212216854095459,
+      "before": {
+        "rms_mm": 0.005317438459477442,
+        "normalized_rms": 0.00012660567760660577,
+        "grip_width_mm": 42.000642136187984,
+        "compression_fraction": -1.528895685676268e-05
+      },
+      "loaded": {
+        "rms_mm": 9.063115552463644,
+        "normalized_rms": 0.21578846553484868,
+        "grip_width_mm": 6.157793144713102,
+        "compression_fraction": 0.8533858775068309
+      },
+      "released": {
+        "rms_mm": 5.507999915077877,
+        "normalized_rms": 0.13114285512090185,
+        "grip_width_mm": 19.21507672988212,
+        "compression_fraction": 0.5424981730980447
+      },
+      "plastic_increment_max": 0.8902806043624878
+    }
+  ],
+  "minimum_tet_volume_ratio": 0.753680013757185,
+  "gripper": {
+    "passed": true,
+    "jaws": [
+      {
+        "side": "right",
+        "maximum_mimic_error_mm": 0.044587920016143576,
+        "maximum_center_offset_mm": 0.022293960008071788,
+        "loaded_center_sway_mm": 0.015075443460665569,
+        "loaded_center_maximum_offset_mm": 0.014017268519298225,
+        "passed": true
+      },
+      {
+        "side": "left",
+        "maximum_mimic_error_mm": 0.016480845883515283,
+        "maximum_center_offset_mm": 0.008240422941757641,
+        "loaded_center_sway_mm": 0.0010407372999076542,
+        "loaded_center_maximum_offset_mm": 0.0007137032444256425,
+        "passed": true
+      }
+    ],
+    "passive_generalized_force_sum_error_n": 0.0,
+    "hold_window_s": [
+      6.8,
+      8.8
+    ],
+    "scope": "30 Hz raw finger poses relative to their palm; includes slow drift, not only high-frequency vibration."
+  },
+  "scope": "Same checks for all variants; 30 Hz trajectories and 10 Hz volume samples."
+}

@@ -1,0 +1,2 @@
+# Preserve the recorded byte hashes across Windows and Unix checkouts.
+* text eol=lf

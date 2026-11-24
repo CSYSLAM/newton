@@ -1,0 +1,147 @@
+{
+  "encoding": "UTF-8, LF",
+  "normalization": "Only machine-specific root paths, encoding and formatting were normalized. Numerical data retained.",
+  "records": [
+    {
+      "file": "data/viewer-pcg.json",
+      "source": "<qa>/perf-pcg/results.json",
+      "source_sha256": "fd68315a4ad90718f40ab3d280741ba0ae93db8660f939883e620aea0385c1ff",
+      "stored_sha256": "142614080272bc42e6549bf06efdfc88d2c18f210f55cfa3ef9ac3e249675575"
+    },
+    {
+      "file": "data/viewer-cudss-immediate.json",
+      "source": "<qa>/perf-immediate/results.json",
+      "source_sha256": "57a7542db1c2c5360be404c1eb48d74507251af13b04782b0939a782cca073a5",
+      "stored_sha256": "d41c9126fb4de368abed0fe47e61f0aa32b31e3dbc0c49dddae83e697cc7087a"
+    },
+    {
+      "file": "data/viewer-cudss-batched.json",
+      "source": "<qa>/perf-batched/results.json",
+      "source_sha256": "69f70004aeb98f34ebede44b4ef4d25d3164b0d45cd6c557a4414d8dbc161699",
+      "stored_sha256": "c3f6fd1ef6ac0b8d0afb79c063bae971d04d8989431257338b43a2ad44736e09"
+    },
+    {
+      "file": "data/cudss-shadow.json",
+      "source": "build/cha-pharmacy-research/direct-shadow80/accuracy_results.json",
+      "source_sha256": "75a1c886c0a3ea0a4ca25a84fd3e5ffde2dc57ca6ac84ff864adb8b7838afe94",
+      "stored_sha256": "316e94d38978cd94decb00b4694945aa62d5d81f2b85387d42d1f91514eccc88"
+    },
+    {
+      "file": "data/cudss-headless-immediate.json",
+      "source": "build/cha-pharmacy-research/default-entry-full/run.json",
+      "source_sha256": "0670de9a4b76e77ac0bd0c9f9768f5f19f0b61d93df4294e1b2d944851a62be6",
+      "stored_sha256": "f5b30d6cec5fabebb0d103c59bc4d7171afa4afe1cedc7da48a62f5206342960"
+    },
+    {
+      "file": "data/cudss-headless-batched.json",
+      "source": "build/cha-pharmacy-research/batched-pattern-full/run.json",
+      "source_sha256": "de970e8a0f903c6687c6935d633d7855ba3f9530535dbddfa6cc2f652750404b",
+      "stored_sha256": "8c8116697314a470b0d5c895f827c7447e5620370d9e1ae3c32fac87559befac"
+    },
+    {
+      "file": "data/cudss-validation-immediate.json",
+      "source": "build/cha-pharmacy-research/default-entry-full/validation.json",
+      "source_sha256": "65e137f1561eceea088feb07f1a4fa0bff34599a344dc5680130e73a59937932",
+      "stored_sha256": "2e25db0fb1a99c469ba41cfb01ce25feb452530d2e02a72ee0c771b4fff94a7f"
+    },
+    {
+      "file": "data/cudss-validation-batched.json",
+      "source": "build/cha-pharmacy-research/batched-pattern-full/validation.json",
+      "source_sha256": "aeecbf444ccfcc748157f814d7e0cc0ff852e0227fca097cf1e6d4bd0e8e8a5f",
+      "stored_sha256": "1096b30da91ed73dcdcce8985f9010b32db17ed8bac49ed0d75d7eac7ccc64f5"
+    },
+    {
+      "file": "data/two-level-shadow32.json",
+      "source": "build/cha-pharmacy-two-level/shadow80-32-checked/shadow_results.json",
+      "source_sha256": "09a682972d2058067bf7c92ba0d7487816721c1160ab3c89e27d745e5fae188e",
+      "stored_sha256": "a316ff938f7216a17c40db75495fd0d1e24486c49e3979df451f510716cd3a2a"
+    },
+    {
+      "file": "data/two-level-shadow64.json",
+      "source": "build/cha-pharmacy-two-level/shadow80-64/shadow_results.json",
+      "source_sha256": "0ebde1fb73fc4d75caa27b495913721b0b94208d96a4fcf2e12170442a8f2dd7",
+      "stored_sha256": "7f592739a2a230f79d8adb1c848ae155b08f89883938c81d634cd91a7e701192"
+    },
+    {
+      "file": "data/two-level64-live.json",
+      "source": "build/cha-pharmacy-two-level/decision64-viewer/live_results.json",
+      "source_sha256": "5eacc7c4f149d86993034af1912ba8eb457509e4b31edd848116dce865ade88f",
+      "stored_sha256": "b076657eec10b79cb336803360581fe90f85c08f001b57a5ccd9e6b3ce390b0f"
+    },
+    {
+      "file": "data/symmetric-cycle-cpu.json",
+      "source": "build/cha-pharmacy-research/symmetric_cycle_screen.json",
+      "source_sha256": "75f0db404b8c250997aa5559ce306b3076e6dcbc2dd431a119c2ee616ad2ba58",
+      "stored_sha256": "4bcd116e761826268be11f2e7f4cb3d6cb002a4e50c22d7add1451b00d65ca57"
+    },
+    {
+      "file": "data/symmetric-cycle-gpu.json",
+      "source": "build/cha-pharmacy-two-level/decision-symmetric-gpu/two_level_results.json",
+      "source_sha256": "57a53fc4db545252067f51644071428d379aac69f8bfb9a919582d242fc4272a",
+      "stored_sha256": "db39e4a6e04ac9abbff29b3dddaeae70041c17955e478db9f76766446b230668"
+    },
+    {
+      "file": "logs/viewer-pcg.txt",
+      "source": "<qa>/perf-pcg.log",
+      "source_sha256": "bc384b9714922cc4c48fe839402a3694cb1133c19bd0db6761dbdbf379ee1a19",
+      "stored_sha256": "a956c913dab460e90d86531273b9f916a002554248ae413815192d7a09aeb345"
+    },
+    {
+      "file": "logs/viewer-cudss-immediate.txt",
+      "source": "<qa>/perf-immediate.log",
+      "source_sha256": "e2263c9b938a9b37f2b40995cd95a09c99c17243c7392640e86528adc23c0cb0",
+      "stored_sha256": "e4136f909428f1271c49a2552b10dded6f2aa7358db045fca17eaa83eae3d8bf"
+    },
+    {
+      "file": "logs/viewer-cudss-batched.txt",
+      "source": "<qa>/perf-batched.log",
+      "source_sha256": "41780967a7efde943d68d1a9e2b22d4804da10ac2638e95c117cc67408b89a32",
+      "stored_sha256": "a52717c37e4c2bf811155e35b893266aaa9657836535b509c59d10c26e8b5364"
+    },
+    {
+      "file": "logs/cudss-headless-batched.txt",
+      "source": "build/cha-pharmacy-research/batched-pattern-full.log",
+      "source_sha256": "beb7ac1fe582be32ad835b1a97ce0127ef92821716bbf801443e5757560753de",
+      "stored_sha256": "4a0d2827e07e277f2e7f0bf3debf267b5a4f2111b919ed42ef6df80bbef9c7fc"
+    },
+    {
+      "file": "logs/two-level64-viewer.txt",
+      "source": "build/cha-pharmacy-two-level/decision64-viewer.log",
+      "source_sha256": "d8eeaf2aa41e92deece01db53bc9e1a9f29731177b3658937184626662214e07",
+      "stored_sha256": "37d831036324fe3cd18c9c9be3949f5abe2a215a52322e6f2c442d365505c81f"
+    },
+    {
+      "file": "logs/symmetric-cycle-gpu.txt",
+      "source": "build/cha-pharmacy-two-level/decision-symmetric-gpu.log",
+      "source_sha256": "d61ae73f745d425adb5629f0b2e47f43c1fcfda2782c804beb548cbc3b480299",
+      "stored_sha256": "8ca7f0f2002c5cf8c5ff4c9fa26705e7a6b5e6191f9ac70b35ab58c56d393190"
+    },
+    {
+      "file": "logs/restored-pcg-smoke.txt",
+      "source": "build/cha-pharmacy-research/restored-pcg-smoke.log",
+      "source_sha256": "dde8f61b5df27c5296ac776ce46da2839ee82aa415d83df449f62f160b99f3ca",
+      "stored_sha256": "93278360d768d203081ba4c4d26b43415a9f26f970bd531b3b9f5be3980e467e"
+    },
+    {
+      "file": "data/frame-intervals-pcg.csv",
+      "source": "<qa>/perf-pcg/frame_intervals_ms.npy",
+      "source_sha256": "2588c632c037d7a7d938870185dd8381382f16d19fd50880b1ba29329695acf4",
+      "stored_sha256": "53424b20b383259c2cd4cef6ca7bb196a9e6e7d0735f8b2bd8c6d5d9bfc245cf",
+      "transformation": "NumPy float64 array to CSV; frame is the starting rendered-state index."
+    },
+    {
+      "file": "data/frame-intervals-cudss-immediate.csv",
+      "source": "<qa>/perf-immediate/frame_intervals_ms.npy",
+      "source_sha256": "42f3eccabaf1690f8e50e20cc40c424df552b197668b6ebc5918a11c7ddfb4dc",
+      "stored_sha256": "ad442d451f756b46fa00398176516500f206e7d2513cea3e0e42b6fa21b14ccc",
+      "transformation": "NumPy float64 array to CSV; frame is the starting rendered-state index."
+    },
+    {
+      "file": "data/frame-intervals-cudss-batched.csv",
+      "source": "<qa>/perf-batched/frame_intervals_ms.npy",
+      "source_sha256": "29bb4b682777cca3efb3acd0da521c9d8e542b257c8d5671d7f75ed0ce12b8cd",
+      "stored_sha256": "132388dab7277b77c1d376be1ec3409846a09fbd7487ae8dbb396d0c929ef0f2",
+      "transformation": "NumPy float64 array to CSV; frame is the starting rendered-state index."
+    }
+  ]
+}

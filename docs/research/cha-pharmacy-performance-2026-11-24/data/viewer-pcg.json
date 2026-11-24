@@ -1,0 +1,41 @@
+{
+  "variant": "pcg",
+  "source": "<repo>\\newton\\__init__.py",
+  "render_frames": 901,
+  "simulation_seconds": 15.0,
+  "phases": {
+    "whole": {
+      "mean_ms": 130.1690272410098,
+      "fps": 7.682319067718667,
+      "p95_ms": 150.0568499788642,
+      "p99_ms": 150.26465789414942,
+      "max_ms": 151.7795999534428,
+      "over_200_ms": 0,
+      "frames": 859
+    },
+    "grasp": {
+      "mean_ms": 136.87988994487006,
+      "fps": 7.305675073254087,
+      "p95_ms": 150.22072985302657,
+      "p99_ms": 150.70926592685282,
+      "max_ms": 151.7795999534428,
+      "over_200_ms": 0,
+      "frames": 179
+    },
+    "release": {
+      "mean_ms": 123.88538222294301,
+      "fps": 8.071977355652898,
+      "p95_ms": 133.5191700141877,
+      "p99_ms": 133.60691599547863,
+      "max_ms": 133.73819994740188,
+      "over_200_ms": 0,
+      "frames": 180
+    }
+  },
+  "direct": {},
+  "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "opengl": "(4, 6)",
+  "vsync": true,
+  "trajectory_readback": false,
+  "timing": "Consecutive ordinary live() frame starts; first 40 and screenshot intervals excluded; all solver/rebuild work included."
+}

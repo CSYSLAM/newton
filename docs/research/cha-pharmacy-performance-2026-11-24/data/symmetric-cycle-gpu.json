@@ -1,0 +1,131 @@
+{
+  "scope": "Current-term coarse assembly, fine setup and factorization plus unchanged matrix-free PCG. No fine CSR export used in the candidate timed GPU graph; hierarchy construction and frozen validation still use exported CSR.",
+  "baseline": {
+    "solve_ms": 2.285177230834961,
+    "iterations": 120,
+    "residual": 0.10356682857367579,
+    "material_residual": 0.04795685154151249,
+    "body_residual": 0.14991268347953665,
+    "energy_error": 0.3466637971371067
+  },
+  "results": [
+    {
+      "size": 32,
+      "coarse_width": 75,
+      "iterations": 12,
+      "solve_ms": [
+        1.1018320083618165,
+        1.09761962890625,
+        1.103116798400879
+      ],
+      "rigid6": false,
+      "factor32": true,
+      "native_factor": false,
+      "live_coarse": true,
+      "fine_setup_ms": 0.2287316083908081,
+      "coarse_setup_ms": 0.2218316078186035,
+      "total_ms": 1.5523952245712282,
+      "speedup_including_setup": 1.4720331489464142,
+      "all_four_metrics_no_worse": true,
+      "residual": 0.05064462165544714,
+      "material_residual": 0.0453512028462696,
+      "body_residual": 0.05721300190928352,
+      "energy_error": 0.19975966666831027
+    },
+    {
+      "size": 32,
+      "coarse_width": 75,
+      "iterations": 16,
+      "solve_ms": [
+        1.465977954864502,
+        1.4693047523498535,
+        1.4895319938659668
+      ],
+      "rigid6": false,
+      "factor32": true,
+      "native_factor": false,
+      "live_coarse": true,
+      "fine_setup_ms": 0.2287316083908081,
+      "coarse_setup_ms": 0.2218316078186035,
+      "total_ms": 1.9198679685592652,
+      "speedup_including_setup": 1.1902783255193514,
+      "all_four_metrics_no_worse": true,
+      "residual": 0.05011539318898421,
+      "material_residual": 0.04039386271812274,
+      "body_residual": 0.061141477998064006,
+      "energy_error": 0.16933128433404634
+    },
+    {
+      "size": 32,
+      "coarse_width": 75,
+      "iterations": 20,
+      "solve_ms": [
+        1.8262668609619142,
+        1.8306060791015626,
+        1.8283096313476563
+      ],
+      "rigid6": false,
+      "factor32": true,
+      "native_factor": false,
+      "live_coarse": true,
+      "fine_setup_ms": 0.2287316083908081,
+      "coarse_setup_ms": 0.2218316078186035,
+      "total_ms": 2.278872847557068,
+      "speedup_including_setup": 1.0027664480204113,
+      "all_four_metrics_no_worse": true,
+      "residual": 0.035591943583154095,
+      "material_residual": 0.03403456870449353,
+      "body_residual": 0.037655867529112444,
+      "energy_error": 0.14202198484173711
+    },
+    {
+      "size": 32,
+      "coarse_width": 75,
+      "iterations": 24,
+      "solve_ms": [
+        2.198266792297363,
+        2.1978063583374023,
+        2.199367904663086
+      ],
+      "rigid6": false,
+      "factor32": true,
+      "native_factor": false,
+      "live_coarse": true,
+      "fine_setup_ms": 0.2287316083908081,
+      "coarse_setup_ms": 0.2218316078186035,
+      "total_ms": 2.6488300085067746,
+      "speedup_including_setup": 0.8627119231872431,
+      "all_four_metrics_no_worse": true,
+      "residual": 0.02794348760510402,
+      "material_residual": 0.023454122844232594,
+      "body_residual": 0.03320446500472538,
+      "energy_error": 0.12254097311258416
+    },
+    {
+      "size": 32,
+      "coarse_width": 75,
+      "iterations": 32,
+      "solve_ms": [
+        2.924742317199707,
+        2.9287376403808594,
+        2.936410331726074
+      ],
+      "rigid6": false,
+      "factor32": true,
+      "native_factor": false,
+      "live_coarse": true,
+      "fine_setup_ms": 0.2287316083908081,
+      "coarse_setup_ms": 0.2218316078186035,
+      "total_ms": 3.379300856590271,
+      "speedup_including_setup": 0.6762278139214615,
+      "all_four_metrics_no_worse": true,
+      "residual": 0.025030571678994393,
+      "material_residual": 0.024155801471684783,
+      "body_residual": 0.02620146597157594,
+      "energy_error": 0.09253594842608355
+    }
+  ],
+  "device": "cuda:0",
+  "frame": 420,
+  "solve_index": 3
+}

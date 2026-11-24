@@ -1,0 +1,75 @@
+{
+  "shadow": false,
+  "frames": 899,
+  "candidate_iterations": 64,
+  "results": [
+    {
+      "mode": "candidate",
+      "cold_start_frame_iterations": null,
+      "viewer_wall_frame_ms": 261.7566739711434,
+      "gpu_graph_frame_ms_mean": 96.11538416233424,
+      "gpu_graph_frame_ms_median": 94.161376953125,
+      "viewer": {
+        "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+        "opengl_version": [
+          4,
+          6
+        ],
+        "phases": {
+          "whole": {
+            "mean_ms": 258.0238944510186,
+            "fps": 3.8756100559122166,
+            "p95_ms": 265.5284898588434,
+            "frames": [
+              10,
+              898
+            ]
+          },
+          "first_9_seconds": {
+            "mean_ms": 257.8723375708487,
+            "fps": 3.877887831707644,
+            "p95_ms": 265.56533004622906,
+            "frames": [
+              10,
+              540
+            ]
+          },
+          "grasp": {
+            "mean_ms": 256.9892741569705,
+            "fps": 3.8912129826445376,
+            "p95_ms": 265.40420504752547,
+            "frames": [
+              360,
+              540
+            ]
+          },
+          "release": {
+            "mean_ms": 258.164416949954,
+            "fps": 3.8735005072130186,
+            "p95_ms": 265.6449600122869,
+            "frames": [
+              720,
+              898
+            ]
+          }
+        },
+        "includes_physics_and_rendering": true,
+        "vsync": true,
+        "event_poll_timeout_s": 0.001,
+        "timing_method": "Consecutive render-start wall-clock intervals, including all intervening work; screenshot intervals excluded.",
+        "trajectory_readback": false,
+        "valid_for_reference_fps": true,
+        "render_call_mean_ms": {
+          "begin": 0.0050831222079099235,
+          "log_state": 99.82660338067825,
+          "log_cartons": 0.5521354303748689,
+          "end": 155.89970078621022
+        },
+        "scope": "Source research variant; all inter-frame waits included, screenshot intervals excluded. Runs with trajectory readback are diagnostic, not reference viewer FPS.",
+        "loop_order": "Render current state, enqueue next physics frame; same as reference live()."
+      }
+    }
+  ],
+  "timing_only": true,
+  "includes_rendering": true
+}

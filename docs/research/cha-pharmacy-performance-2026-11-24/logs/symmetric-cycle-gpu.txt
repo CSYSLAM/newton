@@ -1,0 +1,80 @@
+Warp 1.20.0.dev20261117 initialized:
+   Git commit: 27e4b266cc5700baba8d26055bff4d3467b3edba
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 5060 Ti" (8 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Administrator\AppData\Local\NVIDIA\warp\Cache\1.20.0.dev20261117
+Module newton._src.geometry.inertia 05b0324 load on device 'cuda:0' took 1.64 ms  (cached)
+Restored gripper convex components: 112
+Restored cross-arm collision pairs: 9409
+Module newton._src.utils.mesh 78ab044 load on device 'cpu' took 1.37 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 2b7d4fc load on device 'cuda:0' took 1.06 ms  (cached)
+Module compute_body_inverses_kernel_965d2aff 965d2af load on device 'cuda:0' took 0.83 ms  (cached)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 1.16 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_ea6012da 0b0dd4b load on device 'cuda:0' took 0.97 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.self_collision 93d87c2 load on device 'cuda:0' took 1.34 ms  (cached)
+Module newton._src.geometry.kernels 15df4b6 load on device 'cuda:0' took 1.43 ms  (cached)
+Module newton.examples.coupled_high_accuracy.demos.demo.demo_w1_pharmacy_carton 82083ba load on device 'cuda:0' took 1.01 ms  (cached)
+Module particle_forces 912960a load on device 'cuda:0' took 0.76 ms  (cached)
+Module newton._src.sim.collide 0c9a823 load on device 'cuda:0' took 0.88 ms  (cached)
+Module newton._src.geometry.broad_phase_nxn e8c76db load on device 'cuda:0' took 0.79 ms  (cached)
+Module narrow_phase_primitive_write_contact_False_False_False 39cec7e load on device 'cuda:0' took 1.40 ms  (cached)
+Module narrow_phase_mpr_True_write_contact_support_map_lean_post_process_minkowski_only_False 87c3a89 load on device 'cuda:0' took 0.93 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_True 99c4897 load on device 'cuda:0' took 2.77 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_False f5ab641 load on device 'cuda:0' took 1.00 ms  (cached)
+Module narrow_phase_manifold_True_write_contact_support_map_lean_post_process_minkowski_only_False d2cef5d load on device 'cuda:0' took 1.26 ms  (cached)
+Module narrow_phase_mesh_overlaps_0 ed206ea load on device 'cuda:0' took 1.04 ms  (cached)
+Module narrow_phase_mesh_overlaps_8 7baa9f0 load on device 'cuda:0' took 0.88 ms  (cached)
+Module newton._src.geometry.contact_reduction_global 06c1787 load on device 'cuda:0' took 0.87 ms  (cached)
+Module mesh_triangle_contacts_to_reducer_kernel_c328abe5 624acc6 load on device 'cuda:0' took 3.06 ms  (cached)
+Module newton._src.geometry.contact_reduction_global d0a6553 load on device 'cuda:0' took 1.10 ms  (cached)
+Module sdf_planar_recovery_write_contact 0f067ed load on device 'cuda:0' took 0.85 ms  (cached)
+Module newton._src.geometry.sdf_contact 5b532da load on device 'cuda:0' took 0.90 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_False ce2ee6d load on device 'cuda:0' took 1.27 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_True 06dd1ba load on device 'cuda:0' took 1.33 ms  (cached)
+Module export_reduced_contacts_write_contact 05cae46 load on device 'cuda:0' took 1.03 ms  (cached)
+Module newton._src.geometry.narrow_phase 0851050 load on device 'cuda:0' took 0.94 ms  (cached)
+Module soft_edge_contacts_False 29201f4 load on device 'cuda:0' took 3.43 ms  (cached)
+Module soft_face_contacts_False ab693cb load on device 'cuda:0' took 5.71 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh b1243d4 load on device 'cuda:0' took 1.81 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh 68f06d7 load on device 'cuda:0' took 1.28 ms  (cached)
+Module parallel_gripper e06e903 load on device 'cuda:0' took 0.87 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.mesh_contact_filter fd6809a load on device 'cuda:0' took 0.84 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.joint_drive_effort 2161c25 load on device 'cuda:0' took 0.88 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.solver_coupled_high_accuracy 53c229f load on device 'cuda:0' took 2.82 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.step 1c00e27 load on device 'cuda:0' took 1.01 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.affine b7b90c1 load on device 'cuda:0' took 1.19 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.joints 9024f76 load on device 'cuda:0' took 1.81 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.pcg 55f95ca load on device 'cuda:0' took 1.17 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rigid_contacts b57c60f load on device 'cuda:0' took 0.99 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rolling_contacts 5f95ec2 load on device 'cuda:0' took 1.31 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.surface_contacts f969e2a load on device 'cuda:0' took 1.10 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.soft_contacts c7b57e0 load on device 'cuda:0' took 0.82 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.cloth 9d0e822 load on device 'cuda:0' took 0.88 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.tetrahedra 5580f21 load on device 'cuda:0' took 0.86 ms  (cached)
+Module plasticity 18c146e load on device 'cuda:0' took 1.37 ms  (cached)
+FROZEN {"frame": 420, "solve_index": 3, "rows": 2960, "kinds": [2888, 18, 54], "surface": 222, "self": 140}
+Module _pharmacy_snapshot 3a17a5d load on device 'cuda:0' took 2.43 ms  (cached)
+PROBE 4096 nnz 136698
+PROBE 8192 nnz 277329
+OPERATOR_CHECK 1.0255933011736775e-07
+EXPORTED {"nnz": 305004, "seconds": 0.25877880002371967, "path": "build\\cha-pharmacy-two-level\\decision-symmetric-gpu\\cha_frozen_420"}
+Module _pharmacy_blocks e4b6a14 load on device 'cuda:0' took 1.46 ms  (cached)
+Module _pharmacy_body de701f9 load on device 'cuda:0' took 147.12 ms  (cached)
+Module _pharmacy_body_contacts 38b2535 load on device 'cuda:0' took 1.47 ms  (cached)
+Module _pharmacy_dense 8ec81f2 load on device 'cuda:0' took 1.27 ms  (cached)
+Module _pharmacy_dense 78c468c load on device 'cuda:0' took 1.10 ms  (cached)
+TWO_LEVEL_BASELINE {"solve_ms": 2.285177230834961, "residual": 0.10356682857367579, "material_residual": 0.04795685154151249, "body_residual": 0.14991268347953665, "energy_error": 0.3466637971371067}
+Module _pharmacy_multilevel 0355dd6 load on device 'cuda:0' took 1.56 ms  (cached)
+Module pharmacy_coarse 294ed0d load on device 'cuda:0' took 1.03 ms  (cached)
+Module __main__ 904e6db load on device 'cuda:0' took 0.95 ms  (cached)
+SYMMETRIC_STAGE_CHECK {"smooth_error": 5.750947024594272e-08, "residual_error": 4.335721926882601e-05, "coarse_error": 2.1501533757224892e-07, "full_error": 0.0011934411904398535, "staged_error": 1.2887552360674618e-06}
+TWO_LEVEL_VALID {"size": 32, "width": 75, "galerkin_error": 6.115270281728779e-07, "application_error": 1.2887552360674622e-06}
+TWO_LEVEL_SETUP {"size": 32, "assemble_ms": 0.13087199926376342, "factor_ms": 0.0862280011177063}
+TWO_LEVEL_FROZEN {"size": 32, "coarse_width": 75, "iterations": 12, "solve_ms": [1.1018320083618165, 1.09761962890625, 1.103116798400879], "rigid6": false, "factor32": true, "native_factor": false, "live_coarse": true, "fine_setup_ms": 0.2287316083908081, "coarse_setup_ms": 0.2218316078186035, "total_ms": 1.5523952245712282, "speedup_including_setup": 1.4720331489464142, "all_four_metrics_no_worse": true, "residual": 0.05064462165544714, "material_residual": 0.0453512028462696, "body_residual": 0.05721300190928352, "energy_error": 0.19975966666831027}
+TWO_LEVEL_FROZEN {"size": 32, "coarse_width": 75, "iterations": 16, "solve_ms": [1.465977954864502, 1.4693047523498535, 1.4895319938659668], "rigid6": false, "factor32": true, "native_factor": false, "live_coarse": true, "fine_setup_ms": 0.2287316083908081, "coarse_setup_ms": 0.2218316078186035, "total_ms": 1.9198679685592652, "speedup_including_setup": 1.1902783255193514, "all_four_metrics_no_worse": true, "residual": 0.05011539318898421, "material_residual": 0.04039386271812274, "body_residual": 0.061141477998064006, "energy_error": 0.16933128433404634}
+TWO_LEVEL_FROZEN {"size": 32, "coarse_width": 75, "iterations": 20, "solve_ms": [1.8262668609619142, 1.8306060791015626, 1.8283096313476563], "rigid6": false, "factor32": true, "native_factor": false, "live_coarse": true, "fine_setup_ms": 0.2287316083908081, "coarse_setup_ms": 0.2218316078186035, "total_ms": 2.278872847557068, "speedup_including_setup": 1.0027664480204113, "all_four_metrics_no_worse": true, "residual": 0.035591943583154095, "material_residual": 0.03403456870449353, "body_residual": 0.037655867529112444, "energy_error": 0.14202198484173711}
+TWO_LEVEL_FROZEN {"size": 32, "coarse_width": 75, "iterations": 24, "solve_ms": [2.198266792297363, 2.1978063583374023, 2.199367904663086], "rigid6": false, "factor32": true, "native_factor": false, "live_coarse": true, "fine_setup_ms": 0.2287316083908081, "coarse_setup_ms": 0.2218316078186035, "total_ms": 2.6488300085067746, "speedup_including_setup": 0.8627119231872431, "all_four_metrics_no_worse": true, "residual": 0.02794348760510402, "material_residual": 0.023454122844232594, "body_residual": 0.03320446500472538, "energy_error": 0.12254097311258416}
+TWO_LEVEL_FROZEN {"size": 32, "coarse_width": 75, "iterations": 32, "solve_ms": [2.924742317199707, 2.9287376403808594, 2.936410331726074], "rigid6": false, "factor32": true, "native_factor": false, "live_coarse": true, "fine_setup_ms": 0.2287316083908081, "coarse_setup_ms": 0.2218316078186035, "total_ms": 3.379300856590271, "speedup_including_setup": 0.6762278139214615, "all_four_metrics_no_worse": true, "residual": 0.025030571678994393, "material_residual": 0.024155801471684783, "body_residual": 0.02620146597157594, "energy_error": 0.09253594842608355}

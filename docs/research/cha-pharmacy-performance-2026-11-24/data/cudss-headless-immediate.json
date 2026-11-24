@@ -1,0 +1,142 @@
+{
+  "solver": "cha.SolverCoupledHighAccuracy",
+  "seconds": 15.0,
+  "fps": 30,
+  "particles": 2888,
+  "tetrahedra": 8640,
+  "substeps": 8,
+  "nonlinear_iterations": 4,
+  "linear_iterations": 120,
+  "linear_solver": "cudss",
+  "tangent_streams": 8,
+  "mass_damping_rate_per_s": 8.0,
+  "plastic_hardening": 0.035,
+  "plastic_viscosity_s": 0.015,
+  "thickness_m": 0.00045,
+  "young_pa": 8000000.0,
+  "yield_strain": 0.04,
+  "normal_finger_force_limit_n": 2.5,
+  "crush_finger_force_limit_n": 30.0,
+  "gripper_coupling": {
+    "mode": "compliant prismatic mimic via passive joint forces",
+    "pairs": 2,
+    "stiffness_n_per_m": 20000.0,
+    "damping_ns_per_m": 30.0,
+    "scope": "Finite compliance and substep-stabilized feedback; not a native hard gear constraint."
+  },
+  "wall_seconds": 89.07463040016592,
+  "constitutive_model": "Isotropic thin tetrahedral paperboard; split viscoplastic J2 log-strain return map.",
+  "scope": "Estimated paperboard parameters; closed end-flap approximation, no tearing or adhesive failure.",
+  "direct_solver": {
+    "stats_total_accepted_fallback_missing_residual": [
+      28800,
+      28744,
+      56,
+      56,
+      0
+    ],
+    "relative_residual_tolerance": 0.003,
+    "pattern_rebuilds": [
+      {
+        "frame": 375,
+        "new_blocks": 64,
+        "elapsed_ms": 243.48190007731318,
+        "missing_kinds": {
+          "material_material": 0,
+          "material_rigid": 8,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 382,
+        "new_blocks": 1126,
+        "elapsed_ms": 246.101199882105,
+        "missing_kinds": {
+          "material_material": 37,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 384,
+        "new_blocks": 99,
+        "elapsed_ms": 247.29369999840856,
+        "missing_kinds": {
+          "material_material": 2,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 385,
+        "new_blocks": 285,
+        "elapsed_ms": 250.32410002313554,
+        "missing_kinds": {
+          "material_material": 6,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 386,
+        "new_blocks": 190,
+        "elapsed_ms": 251.97879993356764,
+        "missing_kinds": {
+          "material_material": 5,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 387,
+        "new_blocks": 100,
+        "elapsed_ms": 252.12819990701973,
+        "missing_kinds": {
+          "material_material": 2,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 388,
+        "new_blocks": 65,
+        "elapsed_ms": 251.43030006438494,
+        "missing_kinds": {
+          "material_material": 1,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 389,
+        "new_blocks": 347,
+        "elapsed_ms": 263.0735000129789,
+        "missing_kinds": {
+          "material_material": 8,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 400,
+        "new_blocks": 514,
+        "elapsed_ms": 258.2692999858409,
+        "missing_kinds": {
+          "material_material": 10,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      },
+      {
+        "frame": 489,
+        "new_blocks": 46,
+        "elapsed_ms": 259.47250006720424,
+        "missing_kinds": {
+          "material_material": 1,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        }
+      }
+    ]
+  }
+}

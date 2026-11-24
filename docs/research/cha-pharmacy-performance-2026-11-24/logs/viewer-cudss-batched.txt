@@ -1,0 +1,71 @@
+Warp 1.20.0.dev20261117 initialized:
+   Git commit: 27e4b266cc5700baba8d26055bff4d3467b3edba
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 5060 Ti" (8 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Administrator\AppData\Local\NVIDIA\warp\Cache\1.20.0.dev20261117
+Module newton._src.geometry.inertia 05b0324 load on device 'cuda:0' took 1.54 ms  (cached)
+Restored gripper convex components: 112
+Restored cross-arm collision pairs: 9409
+Module newton._src.utils.mesh 78ab044 load on device 'cpu' took 1.34 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 2b7d4fc load on device 'cuda:0' took 1.09 ms  (cached)
+Module compute_body_inverses_kernel_965d2aff 965d2af load on device 'cuda:0' took 0.85 ms  (cached)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 1.11 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_ea6012da 0b0dd4b load on device 'cuda:0' took 1.19 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.self_collision 93d87c2 load on device 'cuda:0' took 1.20 ms  (cached)
+Module newton._src.geometry.kernels 15df4b6 load on device 'cuda:0' took 1.66 ms  (cached)
+Module newton.examples.coupled_high_accuracy.demos.demo.demo_w1_pharmacy_carton 82083ba load on device 'cuda:0' took 0.92 ms  (cached)
+Module particle_forces 912960a load on device 'cuda:0' took 0.71 ms  (cached)
+Module newton._src.sim.collide 0c9a823 load on device 'cuda:0' took 0.74 ms  (cached)
+Module newton._src.geometry.broad_phase_nxn e8c76db load on device 'cuda:0' took 0.70 ms  (cached)
+Module narrow_phase_primitive_write_contact_False_False_False 39cec7e load on device 'cuda:0' took 0.81 ms  (cached)
+Module narrow_phase_mpr_True_write_contact_support_map_lean_post_process_minkowski_only_False 87c3a89 load on device 'cuda:0' took 1.23 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_True 99c4897 load on device 'cuda:0' took 2.65 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_False f5ab641 load on device 'cuda:0' took 1.05 ms  (cached)
+Module narrow_phase_manifold_True_write_contact_support_map_lean_post_process_minkowski_only_False d2cef5d load on device 'cuda:0' took 1.24 ms  (cached)
+Module narrow_phase_mesh_overlaps_0 ed206ea load on device 'cuda:0' took 0.87 ms  (cached)
+Module narrow_phase_mesh_overlaps_8 7baa9f0 load on device 'cuda:0' took 0.83 ms  (cached)
+Module newton._src.geometry.contact_reduction_global 06c1787 load on device 'cuda:0' took 0.85 ms  (cached)
+Module mesh_triangle_contacts_to_reducer_kernel_c328abe5 624acc6 load on device 'cuda:0' took 3.11 ms  (cached)
+Module newton._src.geometry.contact_reduction_global d0a6553 load on device 'cuda:0' took 0.99 ms  (cached)
+Module sdf_planar_recovery_write_contact 0f067ed load on device 'cuda:0' took 0.85 ms  (cached)
+Module newton._src.geometry.sdf_contact 5b532da load on device 'cuda:0' took 0.71 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_False ce2ee6d load on device 'cuda:0' took 1.26 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_True 06dd1ba load on device 'cuda:0' took 1.21 ms  (cached)
+Module export_reduced_contacts_write_contact 05cae46 load on device 'cuda:0' took 1.52 ms  (cached)
+Module newton._src.geometry.narrow_phase 0851050 load on device 'cuda:0' took 1.28 ms  (cached)
+Module soft_edge_contacts_False 29201f4 load on device 'cuda:0' took 3.25 ms  (cached)
+Module soft_face_contacts_False ab693cb load on device 'cuda:0' took 5.97 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh b1243d4 load on device 'cuda:0' took 1.88 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh 68f06d7 load on device 'cuda:0' took 1.27 ms  (cached)
+Module parallel_gripper e06e903 load on device 'cuda:0' took 0.85 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.mesh_contact_filter fd6809a load on device 'cuda:0' took 0.85 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.joint_drive_effort 2161c25 load on device 'cuda:0' took 0.75 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.solver_coupled_high_accuracy 53c229f load on device 'cuda:0' took 2.88 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.step 1c00e27 load on device 'cuda:0' took 1.34 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.affine b7b90c1 load on device 'cuda:0' took 1.52 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.joints 9024f76 load on device 'cuda:0' took 1.98 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.pcg 55f95ca load on device 'cuda:0' took 1.06 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rigid_contacts b57c60f load on device 'cuda:0' took 1.12 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rolling_contacts 5f95ec2 load on device 'cuda:0' took 1.35 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.surface_contacts f969e2a load on device 'cuda:0' took 1.22 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.soft_contacts c7b57e0 load on device 'cuda:0' took 0.77 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.cloth 9d0e822 load on device 'cuda:0' took 0.77 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.tetrahedra 5580f21 load on device 'cuda:0' took 0.90 ms  (cached)
+Module plasticity 18c146e load on device 'cuda:0' took 1.03 ms  (cached)
+Module pharmacy_sparse b8eb969 load on device 'cuda:0' took 3.80 ms  (cached)
+DIRECT_FALLBACK_GRAPHS 2
+Module pharmacy_direct fafc669 load on device 'cuda:0' took 1.13 ms  (cached)
+Pharmacy linear solver: cuDSS (experimental; true-residual guard; PCG fallback enabled)
+Module newton._src.viewer.gl.opengl 614e1a3 load on device 'cuda:0' took 1.61 ms  (cached)
+Module warp.utils 0dddc9c load on device 'cuda:0' took 1.61 ms  (cached)
+Module newton._src.utils.mesh ef4e27a load on device 'cuda:0' took 2.37 ms  (cached)
+Module newton._src.viewer.kernels 37f1ad4 load on device 'cuda:0' took 3.14 ms  (cached)
+Module newton._src.geometry.raycast 762f281 load on device 'cuda:0' took 2.04 ms  (cached)
+Module newton._src.sim.articulation d169b08 load on device 'cuda:0' took 5.64 ms  (cached)
+Module newton._src.viewer.viewer_gl 2f723d2 load on device 'cuda:0' took 1.45 ms  (cached)
+cuDSS contact pattern rebuilt at frame 387: {'frame': 387, 'new_blocks': 100, 'elapsed_ms': 259.39309992827475, 'missing_kinds': {'material_material': 0, 'material_rigid': 16, 'rigid_rigid': 0}, 'graph_capture_and_instantiate_ms': 319.74149984307587, 'total_pause_ms': 930.5036999285221}
+cuDSS contact pattern rebuilt at frame 420: {'frame': 420, 'new_blocks': 2583, 'elapsed_ms': 249.6851000469178, 'missing_kinds': {'material_material': 254, 'material_rigid': 0, 'rigid_rigid': 0}, 'graph_capture_and_instantiate_ms': 322.7595998905599, 'total_pause_ms': 922.0473000314087}
+VIEWER_RESULT {"variant": "batched", "source": "<repo>\\newton\\__init__.py", "render_frames": 901, "simulation_seconds": 15.0, "phases": {"whole": {"mean_ms": 111.11876507570514, "fps": 8.999380071572075, "p95_ms": 133.9022000087425, "p99_ms": 150.4157260339707, "max_ms": 1071.991000091657, "over_200_ms": 2, "frames": 859}, "grasp": {"mean_ms": 135.34156424539717, "fps": 7.388713183385636, "p95_ms": 150.3900300245732, "p99_ms": 353.77957405988025, "max_ms": 1071.991000091657, "over_200_ms": 2, "frames": 179}, "release": {"mean_ms": 104.33143666660827, "fps": 9.58483877870393, "p95_ms": 117.20137009397149, "p99_ms": 117.66384015325457, "max_ms": 117.84150009043515, "over_200_ms": 0, "frames": 180}}, "direct": {"stats": [28800, 27364, 1436, 1436, 0], "rebuilds": [{"frame": 387, "new_blocks": 100, "elapsed_ms": 259.39309992827475, "missing_kinds": {"material_material": 0, "material_rigid": 16, "rigid_rigid": 0}, "graph_capture_and_instantiate_ms": 319.74149984307587, "total_pause_ms": 930.5036999285221}, {"frame": 420, "new_blocks": 2583, "elapsed_ms": 249.6851000469178, "missing_kinds": {"material_material": 254, "material_rigid": 0, "rigid_rigid": 0}, "graph_capture_and_instantiate_ms": 322.7595998905599, "total_pause_ms": 922.0473000314087}], "quiet_frames": 8}, "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2", "opengl": "(4, 6)", "vsync": true, "trajectory_readback": false, "timing": "Consecutive ordinary live() frame starts; first 40 and screenshot intervals excluded; all solver/rebuild work included."}

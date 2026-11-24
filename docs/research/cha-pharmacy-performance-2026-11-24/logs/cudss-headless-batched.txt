@@ -1,0 +1,94 @@
+Warp 1.20.0.dev20261117 initialized:
+   Git commit: 27e4b266cc5700baba8d26055bff4d3467b3edba
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 5060 Ti" (8 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\Administrator\AppData\Local\NVIDIA\warp\Cache\1.20.0.dev20261117
+Module newton._src.geometry.inertia 05b0324 load on device 'cuda:0' took 2.93 ms  (cached)
+Restored gripper convex components: 112
+Restored cross-arm collision pairs: 9409
+Module newton._src.utils.mesh 78ab044 load on device 'cpu' took 35.12 ms  (cached)
+Module validate_and_correct_inertia_kernel_2b7d4fc4 2b7d4fc load on device 'cuda:0' took 1.74 ms  (cached)
+Module compute_body_inverses_kernel_965d2aff 965d2af load on device 'cuda:0' took 1.54 ms  (cached)
+Module newton._src.geometry.bvh 941259d load on device 'cuda:0' took 1.84 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_ea6012da 0b0dd4b load on device 'cuda:0' took 1.65 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.self_collision 93d87c2 load on device 'cuda:0' took 2.25 ms  (cached)
+Module newton._src.geometry.kernels 15df4b6 load on device 'cuda:0' took 3.08 ms  (cached)
+Module __main__ 82083ba load on device 'cuda:0' took 1.41 ms  (cached)
+Module particle_forces 912960a load on device 'cuda:0' took 1.47 ms  (cached)
+Module newton._src.sim.collide 0c9a823 load on device 'cuda:0' took 1.51 ms  (cached)
+Module newton._src.geometry.broad_phase_nxn e8c76db load on device 'cuda:0' took 1.39 ms  (cached)
+Module narrow_phase_primitive_write_contact_False_False_False 39cec7e load on device 'cuda:0' took 1.67 ms  (cached)
+Module narrow_phase_mpr_True_write_contact_support_map_lean_post_process_minkowski_only_False 87c3a89 load on device 'cuda:0' took 2.23 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_True 99c4897 load on device 'cuda:0' took 5.06 ms  (cached)
+Module narrow_phase_gjk_True_write_contact_support_map_lean_post_process_minkowski_only_False_False f5ab641 load on device 'cuda:0' took 2.32 ms  (cached)
+Module narrow_phase_manifold_True_write_contact_support_map_lean_post_process_minkowski_only_False d2cef5d load on device 'cuda:0' took 2.41 ms  (cached)
+Module narrow_phase_mesh_overlaps_0 ed206ea load on device 'cuda:0' took 1.52 ms  (cached)
+Module narrow_phase_mesh_overlaps_8 7baa9f0 load on device 'cuda:0' took 1.29 ms  (cached)
+Module newton._src.geometry.contact_reduction_global 06c1787 load on device 'cuda:0' took 2.10 ms  (cached)
+Module mesh_triangle_contacts_to_reducer_kernel_c328abe5 624acc6 load on device 'cuda:0' took 4.73 ms  (cached)
+Module newton._src.geometry.contact_reduction_global d0a6553 load on device 'cuda:0' took 1.86 ms  (cached)
+Module sdf_planar_recovery_write_contact 0f067ed load on device 'cuda:0' took 1.54 ms  (cached)
+Module newton._src.geometry.sdf_contact 5b532da load on device 'cuda:0' took 1.48 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_False ce2ee6d load on device 'cuda:0' took 2.28 ms  (cached)
+Module sdf_contact_write_contact_to_reducer_False_True_False_True_True_True_False_True 06dd1ba load on device 'cuda:0' took 2.26 ms  (cached)
+Module export_reduced_contacts_write_contact 05cae46 load on device 'cuda:0' took 1.62 ms  (cached)
+Module newton._src.geometry.narrow_phase 0851050 load on device 'cuda:0' took 1.37 ms  (cached)
+Module soft_edge_contacts_False 29201f4 load on device 'cuda:0' took 6.06 ms  (cached)
+Module soft_face_contacts_False ab693cb load on device 'cuda:0' took 9.64 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh b1243d4 load on device 'cuda:0' took 3.68 ms  (cached)
+Module newton._src.geometry.soft_contacts_mesh 68f06d7 load on device 'cuda:0' took 3.32 ms  (cached)
+Module parallel_gripper e06e903 load on device 'cuda:0' took 1.50 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.mesh_contact_filter fd6809a load on device 'cuda:0' took 1.48 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.joint_drive_effort 2161c25 load on device 'cuda:0' took 1.49 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.solver_coupled_high_accuracy 53c229f load on device 'cuda:0' took 5.82 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.step 1c00e27 load on device 'cuda:0' took 2.19 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.affine b7b90c1 load on device 'cuda:0' took 2.47 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.joints 9024f76 load on device 'cuda:0' took 4.90 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.pcg 55f95ca load on device 'cuda:0' took 2.48 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rigid_contacts b57c60f load on device 'cuda:0' took 2.09 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.rolling_contacts 5f95ec2 load on device 'cuda:0' took 2.33 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.surface_contacts f969e2a load on device 'cuda:0' took 2.66 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.soft_contacts c7b57e0 load on device 'cuda:0' took 1.39 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.cloth 9d0e822 load on device 'cuda:0' took 1.43 ms  (cached)
+Module newton._src.solvers.coupled_high_accuracy.core.kernels.tetrahedra 5580f21 load on device 'cuda:0' took 1.34 ms  (cached)
+Module plasticity 18c146e load on device 'cuda:0' took 2.00 ms  (cached)
+Module pharmacy_sparse b8eb969 load on device 'cuda:0' took 15.54 ms  (cached)
+DIRECT_FALLBACK_GRAPHS 2
+Module pharmacy_direct fafc669 load on device 'cuda:0' took 6.34 ms  (cached)
+Pharmacy linear solver: cuDSS (experimental; true-residual guard; PCG fallback enabled)
+0.0s centers=[[0.4699999988079071, 0.2800000011920929, 0.9204999804496765], [0.4699999988079071, -0.2800000011920929, 0.9204999804496765]] plastic=[0.0, 0.0] elapsed=0.0s
+0.5s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=2.1s
+1.0s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=4.2s
+1.5s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=6.3s
+2.0s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=8.4s
+2.5s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=10.5s
+3.0s centers=[[0.4699999988079071, 0.2800000011920929, 0.9203000068664551], [0.4699999988079071, -0.2800000011920929, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=12.6s
+3.5s centers=[[0.4699999988079071, 0.2799000144004822, 0.9203000068664551], [0.4699999988079071, -0.2797999978065491, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=14.9s
+4.0s centers=[[0.4699999988079071, 0.2799000144004822, 0.9203000068664551], [0.4699999988079071, -0.2799000144004822, 0.9203000068664551]] plastic=[0.0, 0.0] elapsed=17.2s
+4.5s centers=[[0.4706000089645386, 0.2800999879837036, 0.9661999940872192], [0.4706000089645386, -0.2799000144004822, 0.9661999940872192]] plastic=[0.0, 0.0] elapsed=19.5s
+5.0s centers=[[0.4733000099658966, 0.28110000491142273, 1.0925999879837036], [0.4733000099658966, -0.2809999883174896, 1.0925999879837036]] plastic=[0.0, 0.0] elapsed=21.7s
+5.5s centers=[[0.4706000089645386, 0.2800000011920929, 1.1404000520706177], [0.4706000089645386, -0.2799000144004822, 1.1404000520706177]] plastic=[0.0, 0.0] elapsed=24.0s
+6.0s centers=[[0.4706000089645386, 0.2800000011920929, 1.1403000354766846], [0.4706000089645386, -0.2799000144004822, 1.1404000520706177]] plastic=[0.0, 0.0477] elapsed=26.3s
+cuDSS contact pattern rebuilt at frame 387: {'frame': 387, 'new_blocks': 100, 'elapsed_ms': 255.4069000761956, 'missing_kinds': {'material_material': 0, 'material_rigid': 16, 'rigid_rigid': 0}, 'graph_capture_and_instantiate_ms': 322.0848999917507, 'total_pause_ms': 951.8158999271691}
+6.5s centers=[[0.4706000089645386, 0.2800000011920929, 1.1402000188827515], [0.4702000021934509, -0.2797999978065491, 1.1416000127792358]] plastic=[0.0, 0.8305] elapsed=30.2s
+cuDSS contact pattern rebuilt at frame 420: {'frame': 420, 'new_blocks': 2654, 'elapsed_ms': 246.75709987059236, 'missing_kinds': {'material_material': 265, 'material_rigid': 0, 'rigid_rigid': 0}, 'graph_capture_and_instantiate_ms': 331.31529996171594, 'total_pause_ms': 897.115700179711}
+7.0s centers=[[0.47049999237060547, 0.2800000011920929, 1.1401000022888184], [0.4702000021934509, -0.2799000144004822, 1.1414999961853027]] plastic=[0.0, 0.8693] elapsed=34.7s
+7.5s centers=[[0.47049999237060547, 0.2800000011920929, 1.1402000188827515], [0.47029998898506165, -0.2800000011920929, 1.1414999961853027]] plastic=[0.0, 0.9014] elapsed=37.7s
+8.0s centers=[[0.47049999237060547, 0.2800000011920929, 1.1402000188827515], [0.47040000557899475, -0.2800000011920929, 1.1414999961853027]] plastic=[0.0, 0.9029] elapsed=40.7s
+8.5s centers=[[0.47049999237060547, 0.2800000011920929, 1.1402000188827515], [0.47040000557899475, -0.2800000011920929, 1.1413999795913696]] plastic=[0.0, 0.9031] elapsed=43.7s
+9.0s centers=[[0.47049999237060547, 0.2800000011920929, 1.1402000188827515], [0.47049999237060547, -0.2800000011920929, 1.1413999795913696]] plastic=[0.0, 0.9044] elapsed=46.7s
+9.5s centers=[[0.46970000863075256, 0.27959999442100525, 1.1180000305175781], [0.46970000863075256, -0.27970001101493835, 1.1190999746322632]] plastic=[0.0, 0.9047] elapsed=49.8s
+10.0s centers=[[0.46939998865127563, 0.27950000762939453, 1.0306999683380127], [0.46939998865127563, -0.27950000762939453, 1.0317000150680542]] plastic=[0.0, 0.9052] elapsed=52.8s
+10.5s centers=[[0.46959999203681946, 0.2797999978065491, 0.9430999755859375], [0.46970000863075256, -0.2797999978065491, 0.9441999793052673]] plastic=[0.0, 0.9054] elapsed=55.8s
+11.0s centers=[[0.4699000120162964, 0.2799000144004822, 0.9203000068664551], [0.4699999988079071, -0.2799000144004822, 0.9214000105857849]] plastic=[0.0, 0.9055] elapsed=58.9s
+11.5s centers=[[0.4699000120162964, 0.2799000144004822, 0.9203000068664551], [0.4708000123500824, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=61.8s
+12.0s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=64.4s
+12.5s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=66.9s
+13.0s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=69.4s
+13.5s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=71.9s
+14.0s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=74.5s
+14.5s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=77.0s
+15.0s centers=[[0.4697999954223633, 0.2799000144004822, 0.9203000068664551], [0.47119998931884766, -0.2800999879837036, 0.9211999773979187]] plastic=[0.0, 0.9055] elapsed=79.5s

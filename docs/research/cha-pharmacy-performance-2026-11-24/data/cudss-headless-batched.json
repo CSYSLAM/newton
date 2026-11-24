@@ -1,0 +1,66 @@
+{
+  "solver": "cha.SolverCoupledHighAccuracy",
+  "seconds": 15.0,
+  "fps": 30,
+  "particles": 2888,
+  "tetrahedra": 8640,
+  "substeps": 8,
+  "nonlinear_iterations": 4,
+  "linear_iterations": 120,
+  "linear_solver": "cudss",
+  "tangent_streams": 8,
+  "mass_damping_rate_per_s": 8.0,
+  "plastic_hardening": 0.035,
+  "plastic_viscosity_s": 0.015,
+  "thickness_m": 0.00045,
+  "young_pa": 8000000.0,
+  "yield_strain": 0.04,
+  "normal_finger_force_limit_n": 2.5,
+  "crush_finger_force_limit_n": 30.0,
+  "gripper_coupling": {
+    "mode": "compliant prismatic mimic via passive joint forces",
+    "pairs": 2,
+    "stiffness_n_per_m": 20000.0,
+    "damping_ns_per_m": 30.0,
+    "scope": "Finite compliance and substep-stabilized feedback; not a native hard gear constraint."
+  },
+  "wall_seconds": 80.72280099987984,
+  "constitutive_model": "Isotropic thin tetrahedral paperboard; split viscoplastic J2 log-strain return map.",
+  "scope": "Estimated paperboard parameters; closed end-flap approximation, no tearing or adhesive failure.",
+  "direct_solver": {
+    "stats_total_accepted_fallback_missing_residual": [
+      28800,
+      27370,
+      1430,
+      1430,
+      0
+    ],
+    "relative_residual_tolerance": 0.003,
+    "pattern_rebuilds": [
+      {
+        "frame": 387,
+        "new_blocks": 100,
+        "elapsed_ms": 255.4069000761956,
+        "missing_kinds": {
+          "material_material": 0,
+          "material_rigid": 16,
+          "rigid_rigid": 0
+        },
+        "graph_capture_and_instantiate_ms": 322.0848999917507,
+        "total_pause_ms": 951.8158999271691
+      },
+      {
+        "frame": 420,
+        "new_blocks": 2654,
+        "elapsed_ms": 246.75709987059236,
+        "missing_kinds": {
+          "material_material": 265,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        },
+        "graph_capture_and_instantiate_ms": 331.31529996171594,
+        "total_pause_ms": 897.115700179711
+      }
+    ]
+  }
+}

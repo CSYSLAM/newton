@@ -1,0 +1,52 @@
+{
+  "systems": 2560,
+  "stats": [
+    2560,
+    2529,
+    31,
+    31,
+    0
+  ],
+  "scope": "Identical A,b; baseline physics advances, candidate solution is discarded.",
+  "global": {
+    "no_worse_fraction": 0.993359375,
+    "ratio_median": 0.0011882243621004016,
+    "ratio_p95": 0.002219967747135501,
+    "ratio_max": 1.2865359832771146
+  },
+  "material": {
+    "no_worse_fraction": 0.99453125,
+    "ratio_median": 0.00042542449951583607,
+    "ratio_p95": 0.0009029110344362352,
+    "ratio_max": 1.0906308279096713
+  },
+  "body": {
+    "no_worse_fraction": 0.99296875,
+    "ratio_median": 0.0012772922801380353,
+    "ratio_p95": 0.002602656404934496,
+    "ratio_max": 1.356864561132316
+  },
+  "quadratic_gain_no_worse_fraction": 0.9953125,
+  "direct_only": {
+    "global": {
+      "no_worse_fraction": 1.0,
+      "ratio_median": 0.001183535433574489,
+      "ratio_p95": 0.0021607856710374033,
+      "ratio_max": 0.0038707314723111334
+    },
+    "material": {
+      "no_worse_fraction": 1.0,
+      "ratio_median": 0.00042155429260950025,
+      "ratio_p95": 0.0008865024476923467,
+      "ratio_max": 0.0012157283027656376
+    },
+    "body": {
+      "no_worse_fraction": 1.0,
+      "ratio_median": 0.0012672126589626089,
+      "ratio_p95": 0.002488159919220566,
+      "ratio_max": 0.00468430622055207
+    },
+    "quadratic_gain_no_worse_fraction": 1.0
+  },
+  "direct_only_systems": 2529
+}

@@ -1,0 +1,16 @@
+{
+  "base": "147ce42d834e907877db572e935064c7b7d622e8",
+  "branch": "cha-demo-perf",
+  "archived_patch_sha256": "55ec3af5803a575fb03e29ffef8563600a821ad644e2a8dee04f0c4bc4add202",
+  "archived_patch_in_git": false,
+  "retired_files": {
+    "changelog/+pharmacy-direct-default-2e91c0a4.changed.md": "0bf6ba5dbd64a6194480d4900d694fdce384c391947edc74e9936baf0763d985",
+    "newton/_src/solvers/coupled_high_accuracy/core/solver.py": "f02f11e4dde5f7913a6143320b5bc8d5ff2b8788bd5b9180b9cae502ad794577",
+    "newton/examples/coupled_high_accuracy/demos/demo/demo_w1_pharmacy_carton.py": "5c82118610ce33c6b44742ae3948607291cd9dfd9aecdd32560042e0c38b9628",
+    "scripts/coupled_high_accuracy/pharmacy_coarse.py": "bc4088b9ef6acc993f409ab84e39e820547ad1b2980c4602340d15f878583b60",
+    "scripts/coupled_high_accuracy/pharmacy_cudss_runtime.py": "b0e792a2f8b4dc7531249d1924d8e61016fba682fbf38fafcee8c89bade34a16",
+    "scripts/coupled_high_accuracy/pharmacy_direct.py": "794e280e327880f90ccc7fd5b94def904d27ff902e3e11bee792907df456b588",
+    "scripts/coupled_high_accuracy/pharmacy_sparse.py": "194dc84198ff2b688b0ec0c1d5b7221ae315f345d54fbec7ca2208c832fd29ff",
+    "scripts/coupled_high_accuracy/pharmacy_state.py": "679346efe36fb9f1fbf404f397784d2739dd7b1c0fc797fb2ede7ee244c2d98a"
+  }
+}

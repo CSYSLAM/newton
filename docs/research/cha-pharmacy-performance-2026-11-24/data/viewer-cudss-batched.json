@@ -1,0 +1,76 @@
+{
+  "variant": "batched",
+  "source": "<repo>\\newton\\__init__.py",
+  "render_frames": 901,
+  "simulation_seconds": 15.0,
+  "phases": {
+    "whole": {
+      "mean_ms": 111.11876507570514,
+      "fps": 8.999380071572075,
+      "p95_ms": 133.9022000087425,
+      "p99_ms": 150.4157260339707,
+      "max_ms": 1071.991000091657,
+      "over_200_ms": 2,
+      "frames": 859
+    },
+    "grasp": {
+      "mean_ms": 135.34156424539717,
+      "fps": 7.388713183385636,
+      "p95_ms": 150.3900300245732,
+      "p99_ms": 353.77957405988025,
+      "max_ms": 1071.991000091657,
+      "over_200_ms": 2,
+      "frames": 179
+    },
+    "release": {
+      "mean_ms": 104.33143666660827,
+      "fps": 9.58483877870393,
+      "p95_ms": 117.20137009397149,
+      "p99_ms": 117.66384015325457,
+      "max_ms": 117.84150009043515,
+      "over_200_ms": 0,
+      "frames": 180
+    }
+  },
+  "direct": {
+    "stats": [
+      28800,
+      27364,
+      1436,
+      1436,
+      0
+    ],
+    "rebuilds": [
+      {
+        "frame": 387,
+        "new_blocks": 100,
+        "elapsed_ms": 259.39309992827475,
+        "missing_kinds": {
+          "material_material": 0,
+          "material_rigid": 16,
+          "rigid_rigid": 0
+        },
+        "graph_capture_and_instantiate_ms": 319.74149984307587,
+        "total_pause_ms": 930.5036999285221
+      },
+      {
+        "frame": 420,
+        "new_blocks": 2583,
+        "elapsed_ms": 249.6851000469178,
+        "missing_kinds": {
+          "material_material": 254,
+          "material_rigid": 0,
+          "rigid_rigid": 0
+        },
+        "graph_capture_and_instantiate_ms": 322.7595998905599,
+        "total_pause_ms": 922.0473000314087
+      }
+    ],
+    "quiet_frames": 8
+  },
+  "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "opengl": "(4, 6)",
+  "vsync": true,
+  "trajectory_readback": false,
+  "timing": "Consecutive ordinary live() frame starts; first 40 and screenshot intervals excluded; all solver/rebuild work included."
+}
