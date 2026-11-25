@@ -22,6 +22,39 @@ from newton.tests.unittest_utils import import_pyglet_window, patch_sys_module, 
 _Vec3 = namedtuple("_Vec3", ("x", "y", "z"))
 
 
+@unittest.skipUnless(sys.platform == "win32", "Exercise the Windows windowed swap interval")
+@requires("pyglet")
+class TestViewerGLVSync(unittest.TestCase):
+    def test_windowed_swap_interval(self):
+        """Apply the requested VSync state to the real windowed GL context."""
+        import pyglet
+
+        if pyglet.options["headless"]:
+            self.skipTest("A native Windows window is required")
+        original_override = pyglet.options["vsync"]
+        self.addCleanup(pyglet.options.__setitem__, "vsync", original_override)
+        pyglet.options["vsync"] = None
+        import_pyglet_window(shadow_window=False)
+        from pyglet.gl import wgl_info
+
+        viewer = ViewerGL(width=64, height=48, vsync=True, headless=False)
+        self.addCleanup(viewer.close)
+        if not wgl_info.have_extension("WGL_EXT_swap_control"):
+            self.skipTest("The GL driver does not support swap control")
+        self.assertTrue(viewer.vsync)
+        self.assertTrue(viewer.renderer.window.context.get_vsync())
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled):
+                viewer.vsync = enabled
+                self.assertEqual(viewer.vsync, enabled)
+                self.assertEqual(viewer.renderer.window.context.get_vsync(), enabled)
+
+        pyglet.options["vsync"] = False
+        viewer.vsync = True
+        self.assertFalse(viewer.vsync)
+        self.assertFalse(viewer.renderer.window.context.get_vsync())
+
+
 @requires("imgui_bundle")
 class TestViewerUI(unittest.TestCase):
     def setUp(self) -> None:

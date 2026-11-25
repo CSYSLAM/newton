@@ -1262,17 +1262,7 @@ class RendererGL:
 
         set_window_icon(self.window)
 
-        # Pyglet on Windows 8+ (where _always_dwm=True) disables the GL
-        # swap interval to avoid double-syncing with DWM, but then also
-        # skips calling DwmFlush() in flip() due to a condition bug.
-        # We call DwmFlush() ourselves in present() to work around this.
         self._dwm_flush = None
-        if sys.platform == "win32" and getattr(self.window, "_always_dwm", False):
-            try:
-                self._dwm_flush = ctypes.windll.dwmapi.DwmFlush
-            except (AttributeError, OSError):
-                pass
-
         if headless is None:
             self.headless = pyglet.options.get("headless", False)
         else:
@@ -1283,6 +1273,7 @@ class RendererGL:
 
         # making window current opengl rendering context
         self._make_current()
+        self.set_vsync(self.window.vsync)
 
         self._screen_width, self._screen_height = self.window.get_framebuffer_size()
 
@@ -1603,7 +1594,7 @@ class RendererGL:
 
     def present(self):
         if not self.headless:
-            if self._dwm_flush is not None and self.window._interval:
+            if self._dwm_flush is not None:
                 self._dwm_flush()
             self.window.flip()
 
@@ -1620,7 +1611,20 @@ class RendererGL:
         Args:
             enabled: If True, enable vsync; if False, disable vsync.
         """
+        self._make_current()
         self.window.set_vsync(enabled)
+        # Pyglet disables the windowed swap interval on Windows 8+, but its
+        # flip() also skips DWM synchronization there. Use driver swap control
+        # instead of DwmFlush(), which can wait far beyond a refresh interval.
+        if sys.platform == "win32" and getattr(self.window, "_always_dwm", False):
+            self.window.context.set_vsync(self.window.vsync)
+            self._dwm_flush = None
+            if self.window.vsync and not self.window.context.get_vsync():
+                # Retain synchronization when the driver cannot enable swap control.
+                try:
+                    self._dwm_flush = ctypes.windll.dwmapi.DwmFlush
+                except (AttributeError, OSError):
+                    pass
 
     def get_vsync(self) -> bool:
         """Get the current vsync state.
