@@ -117,6 +117,8 @@ exclude_patterns = [
     "Thumbs.db",
     ".DS_Store",
     "superpowers",
+    # Local experiment records are not part of the published documentation.
+    "research/**",
     "sphinx-env/**",
     "sphinx-env",
     "**/site-packages/**",
